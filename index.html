@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#00468c">
+<title>Umschlagtakt</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+/* VOICE: knapp, robust, Werkzeug für draußen am Kai
+   IDEA: Takttafel am Terminal, Hafenblau und Weiß
+   PICTURE: große Zählerzahl im blauen Feld, darunter Schnitt + Ende
+   COLOUR and TYPE: Hafenblau, Weiß, Hellblau, Rot für Störung; Systemschrift (offline, keine externen Fonts)
+   LAYOUT: eine Spalte, große Ziele, Handschuh-tauglich */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef2f7,#0b1524);--card:light-dark(#ffffff,#13233a);--line:light-dark(#d3dbe6,#243954);
+--ink:light-dark(#0c1a2e,#eef3f9);--mut:light-dark(#566579,#97a8bf);--hv:#00468c;--hvInk:#ffffff;--bars:light-dark(#00468c,#5aa2ee);
+--red:light-dark(#c8321f,#ff6b55);--blue:light-dark(#0b74c9,#6fb6ff);--ok:light-dark(#17803d,#4fd182);--field:light-dark(#f5f8fb,#0e1b2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+#app{max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 2px 12px}
+h1{font-size:24px;margin:0;line-height:1.05}
+.sub{color:var(--mut);font-size:14px}
+nav{display:flex;gap:6px}
+h2{font-size:15px;color:var(--mut);margin:2px 0 10px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+label{display:block;color:var(--mut);font-size:14px;margin-bottom:10px}
+input,select{display:block;width:100%;margin-top:4px;font:inherit;font-size:22px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--ink);min-height:52px}
+input:focus,select:focus,button:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button,.btn{font:inherit;font-weight:650;min-height:56px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button.primary{background:var(--hv);color:var(--hvInk);border:0;width:100%}
+button.small{min-height:44px;font-size:15px;padding:6px 12px}
+.entry{display:flex;gap:8px}.entry input{margin:0;flex:1;font-size:32px;font-weight:800}.entry button{width:auto;min-width:112px}
+.btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.hero{background:var(--hv);color:var(--hvInk);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.count{font-size:22px;font-weight:600}.count span{font-size:clamp(56px,18vw,84px);font-weight:850;line-height:1;letter-spacing:-.02em}
+.bar{height:12px;background:rgba(255,255,255,.22);border-radius:6px;overflow:hidden;margin:10px 0 8px}.bar i{display:block;height:100%;background:var(--hvInk)}
+.hbtn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);min-height:44px;font-size:15px;padding:6px 12px;margin-top:10px;width:100%}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:8px;align-items:center}.step input{margin:0;text-align:center;font-size:30px;font-weight:800}.step button{font-size:26px}
+.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:16px}.row b{font-size:22px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column}
+.tile b{font-size:clamp(34px,10vw,44px);font-weight:850;line-height:1.1;white-space:nowrap}
+.tile small{color:var(--mut);font-size:13px}
+.tile.wide{grid-column:1/-1}
+.facts{color:var(--mut);font-size:14px;margin:-2px 2px 12px}
+.facts b{color:var(--ink);font-weight:650}
+.banner{padding:12px 14px;border-radius:14px;margin-bottom:12px;font-weight:700;color:#fff}
+.banner.pause{background:var(--blue)}.banner.stoerung{background:var(--red)}
+button.on{background:var(--blue);color:#fff;border:0}button.on.warn{background:var(--red)}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}.tab{min-height:44px;white-space:nowrap;flex:none}.tab.on{background:var(--ink);color:var(--bg);border:0}
+.list{list-style:none;margin:0 0 12px;padding:0}.list li{display:flex;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.list li span{color:var(--mut);white-space:nowrap}.list li b{flex:1}
+.x{min-height:44px;padding:6px 12px;background:transparent;font-size:15px}
+.armed{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
+.msg{color:var(--red);margin:8px 0 0;font-weight:600}.msg:empty{display:none}
+.muted{color:var(--mut)}.small{font-size:14px}
+.warnline{color:var(--red);font-weight:700}
+.good{color:var(--ok);font-weight:700}.bad{color:var(--red);font-weight:700}
+.chartwrap{overflow-x:auto}
+.chart rect{fill:var(--bars)}.chart rect.part{opacity:.5}
+.chart text{fill:var(--ink);font-size:13px;text-anchor:middle}.chart .l,.chart .l2{fill:var(--mut);font-size:12px}.chart .v{font-weight:800;font-size:14px}
+.chart line{stroke:var(--red);stroke-dasharray:6 5;stroke-width:2}
+.danger{background:transparent;border-color:var(--red);color:var(--red);width:100%;margin-top:8px}
+details{margin-top:8px;color:var(--mut)}summary{min-height:36px;padding-top:6px;cursor:pointer}
+.share{background:var(--field);border-radius:10px;padding:10px;font-size:15px;margin:0 0 4px;overflow-wrap:anywhere}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:8px 4px}
+footer button{min-height:44px;font-size:14px;margin-top:6px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+{
+const KEY='ladezaehler.v1', MIN=60000;
+let S=load(), view='main', editTotal=false;
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r);}catch(e){}return{cur:null,archive:[]};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const now=()=>Date.now();
+const uid=()=>Math.random().toString(36).slice(2,9);
+const pad=n=>String(n).padStart(2,'0');
+const el=id=>document.getElementById(id);
+const v=id=>(el(id)&&el(id).value)||'';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtT=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes());};
+const fmtDate=t=>{const d=new Date(t);return pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear();};
+const fmtDur=m=>{m=Math.max(0,Math.round(m));return Math.floor(m/60)+':'+pad(m%60)+' h';};
+const r0=x=>(x==null||!isFinite(x))?'–':String(Math.round(x));
+function parseHM(str,ref,mode){
+  const m=/^(\d{1,2}):(\d{2})/.exec(str||'');if(!m)return null;
+  const d=new Date(ref);d.setHours(+m[1],+m[2],0,0);let t=d.getTime();
+  if(mode==='past'&&t>ref+2*60*MIN)t-=1440*MIN;
+  if(mode==='future'&&t<ref-10*MIN)t+=1440*MIN;
+  if(mode==='near'){if(t-ref>720*MIN)t-=1440*MIN;if(ref-t>720*MIN)t+=1440*MIN;}
+  return t;}
+function err(m){const e=el('msg');if(e)e.textContent=m;}
+
+/* ---- Rechnen ---- */
+function overlap(a,b){let s=0;const n=now();for(const br of S.cur.breaks){const e=br.end??n;const lo=Math.max(a,br.start),hi=Math.min(b,e);if(hi>lo)s+=hi-lo;}return s;}
+function effMin(a,b){return b<=a?0:(b-a-overlap(a,b))/MIN;}
+function breakSum(type){let s=0;const n=now();for(const b of S.cur.breaks)if(b.type===type)s+=(b.end??n)-b.start;return s/MIN;}
+function points(o){return[{t:o.firstCar,c:0},...o.entries.slice().sort((x,y)=>x.t-y.t)];}
+function countAt(p,t){if(t<=p[0].t)return 0;for(let i=1;i<p.length;i++){if(t<=p[i].t){const a=p[i-1],b=p[i],sp=effMin(a.t,b.t);if(sp<=0)return b.c;return a.c+(b.c-a.c)*effMin(a.t,t)/sp;}}return p[p.length-1].c;}
+function stats(o){
+  const c=S.cur,p=points(o),last=p[p.length-1],count=last.c,remaining=Math.max(0,o.total-count);
+  const loadMin=effMin(o.firstCar,last.t);
+  const avg=(p.length>1&&loadMin>0)?count/loadMin*60:null;
+  const t0=Math.max(o.firstCar,last.t-60*MIN),wm=effMin(t0,last.t);
+  const lh=(p.length>1&&wm>=10)?(count-countAt(p,t0))/wm*60:null;
+  const pending=Math.max(0,c.plannedPause-breakSum('pause'));
+  const eta=rate=>{if(remaining===0)return last.t;if(!rate||rate<=0)return null;const rest=Math.max(0,remaining/rate*60-effMin(last.t,now()));return now()+(rest+pending+futureMin())*MIN;};
+  const bins=[];
+  if(p.length>1){const h=new Date(o.firstCar);h.setMinutes(0,0,0);let hs=h.getTime();
+    while(hs<last.t){const he=hs+60*MIN,a=Math.max(hs,o.firstCar),b=Math.min(he,last.t),m=effMin(a,b),cars=countAt(p,b)-countAt(p,a);
+      bins.push({hs,cars,rate:m>=5?cars/m*60:null,partial:b<he});hs=he;}}
+  return{p,last,count,remaining,loadMin,avg,lh,pending,etaAvg:eta(avg),etaLh:eta(lh),bins};}
+const verb=o=>o.mode==='loeschen'?'gelöscht':'geladen';
+const curOrder=()=>S.cur.orders.find(o=>o.id===S.cur.active)||S.cur.orders[0];
+const activeBreak=()=>{const n=now();return S.cur.breaks.find(b=>b.start<=n&&(b.end==null||b.end>n));};
+function takenNow(type){let s=0;const n=now();for(const b of S.cur.breaks)if(b.type===type)s+=Math.max(0,Math.min(b.end??n,n)-b.start);return s/MIN;}
+function futureMin(){let s=0;const n=now();for(const b of S.cur.breaks)if(b.end!=null&&b.end>n)s+=b.end-Math.max(n,b.start);return s/MIN;}
+
+/* ---- Ansichten ---- */
+function render(){
+  const a=el('app');let h=hdr();
+  if(view==='archive')h+=archiveView();
+  else if(!S.cur)h+=setupView();
+  else if(view==='settings')h+=settingsView();
+  else if(view==='addOrder')h+=addOrderView();
+  else h+=mainView();
+  a.innerHTML=h+footer();}
+function hdr(){
+  const sub=S.cur?fmtDate(S.cur.start)+' · Beginn '+fmtT(S.cur.start):'Keine laufende Schicht';
+  let nav='';
+  if(view!=='main')nav=`<button class="small" data-go="main">Zurück</button>`;
+  else{if(S.cur)nav+=`<button class="small" data-go="settings">Einstellen</button>`;nav+=`<button class="small" data-go="archive">Archiv</button>`;}
+  return`<header><div><h1>Umschlagtakt</h1><div class="sub">${sub}</div></div><nav>${nav}</nav></header>`;}
+function setupView(){return`<section class="card"><h2>Neue Schicht</h2>
+<label>Arbeitsbeginn<input type="time" id="s_start"></label>
+<label>Auftrag / Schiff<input id="s_name" value="Schiff 1" maxlength="30"></label>
+<label>Gesamtzahl Autos<input type="number" inputmode="numeric" id="s_total" min="1"></label>
+<label>Art<select id="s_mode"><option value="laden">Laden (an Bord)</option><option value="loeschen">Löschen (von Bord)</option></select></label>
+<label>Erstes Auto<input type="time" id="s_first"></label>
+<label>Geplante Pause (Minuten)<input type="number" inputmode="numeric" id="s_pause" value="30" min="0"></label>
+<p id="msg" class="msg"></p><button class="primary" data-act="startShift">Schicht starten</button></section>`;}
+function mainView(){
+  const c=S.cur,o=curOrder(),s=stats(o),br=activeBreak();let h='';
+  h+=`<div class="tabs">${c.orders.map(x=>`<button class="tab ${x.id===o.id?'on':''}" data-order="${x.id}">${esc(x.name)} · ${x.mode==='loeschen'?'Löschen':'Laden'}</button>`).join('')}<button class="tab" data-go="addOrder">+ Auftrag</button></div>`;
+  if(br)h+=`<div class="banner ${br.type}">${br.type==='pause'?'Pause':'Störung'} seit ${fmtT(br.start)}${br.end?' bis '+fmtT(br.end):''} · ${Math.round((now()-br.start)/MIN)} min</div>`;
+  const pct=Math.min(100,s.count/o.total*100);
+  h+=`<section class="hero"><div class="count"><span>${s.count}</span> / ${o.total}</div><div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div><div class="row"><span>${verb(o)} · offen <b>${s.remaining}</b></span><span>Stand ${fmtT(s.last.t)} Uhr</span></div><button class="hbtn" data-act="toggleTotal">${editTotal?'Gesamtzahl: abbrechen':'Gesamtzahl korrigieren'}</button></section>`;
+  if(editTotal)h+=`<section class="card"><h2>Gesamtzahl korrigieren</h2><div class="step"><button data-step="-1" aria-label="Eins weniger">−</button><input type="number" inputmode="numeric" id="t_total" value="${o.total}" min="1"><button data-step="1" aria-label="Eins mehr">+</button></div>
+<p class="muted small">Zum Beispiel wenn ein Auto stehen bleibt und nicht mitgeht. Alt: ${o.total}.</p><p id="tmsg" class="msg"></p><button class="primary" data-act="saveTotal">Übernehmen</button></section>`;
+  const etaTxt=s.remaining===0?'fertig':(s.etaAvg?fmtT(s.etaAvg)+' Uhr':'–');
+  let etaSub=[];if(s.remaining>0&&s.etaLh)etaSub.push('bei Tempo letzte Std.: '+fmtT(s.etaLh)+' Uhr');if(s.remaining>0&&s.pending>0)etaSub.push('inkl. '+Math.round(s.pending)+' min Pause');
+  h+=`<section class="grid"><div class="tile"><small>Schnitt gesamt</small><b>${r0(s.avg)}</b><small>Autos/h</small></div><div class="tile"><small>Letzte Stunde</small><b>${r0(s.lh)}</b><small>Autos/h</small></div><div class="tile wide"><small>Voraussichtliches Ende</small><b>${etaTxt}</b><small>${etaSub.join(' · ')}</small></div></section>`;
+  const n=now(),pTaken=takenNow('pause'),st=takenNow('stoerung');
+  let f=`Arbeitszeit bisher <b>${fmtDur((n-c.start)/MIN-pTaken)}</b> · Pause <b>${Math.round(pTaken)}/${c.plannedPause} min</b>${st>0?` · Störungen <b>${Math.round(st)} min</b>`:''}`;
+  if(s.etaAvg&&s.remaining>0){const work=(s.etaAvg-c.start)/MIN-Math.max(c.plannedPause,breakSum('pause'))-breakSum('stoerung');f+=` · bis Ende <b>${fmtDur(work)}</b>`;if(work>600)f+=`<br><span class="warnline">Achtung: über 10 h Arbeitszeit.</span>`;}
+  h+=`<p class="facts">${f}</p>`;
+  h+=`<section class="card"><h2>Aktuelle Zahl melden</h2><div class="entry"><input type="number" inputmode="numeric" id="e_count" placeholder="z. B. ${s.count+50}" min="0" enterkeyhint="done"><button class="primary" data-act="addEntry">Melden</button></div>
+<details><summary>Andere Uhrzeit (nachtragen)</summary><input type="time" id="e_time"></details><p id="msg" class="msg"></p>
+</section>`;
+  h+=`<section class="card"><h2>Pause / Störung eintragen</h2><label>Art<select id="b_type"><option value="pause">Pause</option><option value="stoerung">Störung / Wartezeit</option></select></label>
+<div class="btns" style="margin-top:0"><label>Beginn<input type="time" id="b_start"></label><label>Ende<input type="time" id="b_end"></label></div>
+<p class="muted small" style="margin:0 0 10px">Ende leer lassen, wenn es noch läuft – dann später unten eintragen. Geht auch im Voraus, z. B. 10:00–10:30.</p>
+<p id="bmsg" class="msg"></p><button class="primary" data-act="addBreak">Eintragen</button></section>`;
+  h+=`<section class="card"><h2>Zielzeit</h2><input type="time" id="z_time" value="${c.target?fmtT(c.target):''}"><p>${targetText(s)}</p></section>`;
+  h+=`<section class="card"><h2>Stündlicher Schnitt</h2>${chart(s)}<p class="muted small">Autos/h je Stunde, Pausen und Störungen herausgerechnet. Blasser Balken = laufende Stunde, gestrichelt = Gesamtschnitt.</p></section>`;
+  const txt=shareText(o,s);
+  h+=`<section class="card"><h2>Stand per SMS</h2><p class="share">${esc(txt)}</p><div class="btns"><a class="btn" href="sms:?body=${encodeURIComponent(txt)}">SMS öffnen</a><button data-act="copy">Kopieren</button></div></section>`;
+  h+=`<section class="card"><h2>Meldungen · ${esc(o.name)}</h2><ul class="list">${o.entries.slice().reverse().map(e=>`<li><span>${fmtT(e.t)}</span><b>${e.c}</b><button class="x" data-del-entry="${e.t}">Löschen</button></li>`).join('')||'<li class="muted">Noch keine Meldung.</li>'}</ul>
+${(o.changes||[]).length?`<h2>Gesamtzahl geändert</h2><ul class="list">${o.changes.slice().reverse().map(x=>`<li><span>${fmtT(x.t)}</span><b>${x.from} → ${x.to} (${x.to-x.from>0?'+':''}${x.to-x.from})</b></li>`).join('')}</ul>`:''}
+<h2>Pausen und Störungen</h2><ul class="list">${c.breaks.map((b,i)=>`<li><span>${b.type==='pause'?'Pause':'Störung'}</span><b>${fmtT(b.start)}–${b.end?fmtT(b.end)+' · '+Math.round((b.end-b.start)/MIN)+' min':'offen'}</b>${b.end?'':`<input type="time" id="be_${i}" style="width:7.5em;margin:0;font-size:18px"><button class="x" data-end-break="${i}">Ende</button>`}<button class="x" data-del-break="${i}">Löschen</button></li>`).join('')||'<li class="muted">Keine.</li>'}</ul>
+<button class="danger" data-act="endShift" data-confirm="1">Schicht beenden und archivieren</button></section>`;
+  return h;}
+function targetText(s){
+  const c=S.cur;if(!c.target)return'<span class="muted">Uhrzeit wählen, bis wann ihr fertig sein wollt.</span>';
+  if(s.remaining===0)return'<span class="good">Fertig.</span>';
+  const avail=effMin(s.last.t,c.target)-s.pending;
+  if(avail<=0)return'<span class="bad">Bis '+fmtT(c.target)+' Uhr nicht mehr zu schaffen.</span>';
+  const need=s.remaining/avail*60,ok=s.avg&&s.avg>=need;
+  return`Für ${fmtT(c.target)} Uhr nötig: <b>${r0(need)} Autos/h</b> · aktuell ${r0(s.avg)}/h ${s.avg?(ok?'<span class="good">reicht</span>':'<span class="bad">reicht nicht</span>'):''}`;}
+function chart(s){
+  const b=s.bins;if(!b.length)return'<p class="muted">Noch keine Daten.</p>';
+  const bw=58,W=Math.max(300,b.length*bw),H=180,top=24,bot=38,ch=H-top-bot;
+  const max=Math.max(1,s.avg||0,...b.map(x=>x.rate||0));
+  let g=`<svg viewBox="0 0 ${W} ${H}" class="chart" style="width:${b.length>6?W+'px':'100%'};height:auto" role="img" aria-label="Stündlicher Schnitt">`;
+  const step=W/b.length;
+  b.forEach((x,i)=>{const w=step*.66,cx=i*step+step/2,hg=x.rate?x.rate/max*ch:0,y=top+ch-hg,hh=new Date(x.hs).getHours();
+    g+=`<rect x="${cx-w/2}" y="${y}" width="${w}" height="${Math.max(hg,0)}" rx="5" class="${x.partial?'part':''}"/>`;
+    g+=`<text x="${cx}" y="${y-7}" class="v">${x.rate?Math.round(x.rate):'–'}</text>`;
+    g+=`<text x="${cx}" y="${H-20}" class="l">${pad(hh)}–${pad((hh+1)%24)}</text><text x="${cx}" y="${H-4}" class="l2">${Math.round(x.cars)} Autos</text>`;});
+  if(s.avg){const y=top+ch-s.avg/max*ch;g+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}"/>`;}
+  return`<div class="chartwrap">${g}</svg></div>`;}
+function shareText(o,s){
+  let t=`Stand ${fmtT(s.last.t)}${S.cur.orders.length>1?' ('+o.name+')':''}: ${s.count}/${o.total} ${verb(o)}, offen ${s.remaining}. Schnitt ${r0(s.avg)}/h, letzte Std. ${r0(s.lh)}/h.`;
+  if(s.remaining===0)t+=' Fertig.';else if(s.etaAvg)t+=` Ende ca. ${fmtT(s.etaAvg)} Uhr.`;return t;}
+function settingsView(){const c=S.cur,o=curOrder();return`<section class="card"><h2>Schicht</h2>
+<label>Arbeitsbeginn<input type="time" id="c_start" value="${fmtT(c.start)}"></label>
+<label>Geplante Pause (Minuten)<input type="number" inputmode="numeric" id="c_pause" value="${c.plannedPause}" min="0"></label>
+<h2>Auftrag</h2><label>Name<input id="c_name" value="${esc(o.name)}" maxlength="30"></label>
+<label>Art<select id="c_mode"><option value="laden"${o.mode!=='loeschen'?' selected':''}>Laden (an Bord)</option><option value="loeschen"${o.mode==='loeschen'?' selected':''}>Löschen (von Bord)</option></select></label>
+<label>Gesamtzahl Autos<input type="number" inputmode="numeric" id="c_total" value="${o.total}" min="1"></label>
+<label>Erstes Auto<input type="time" id="c_first" value="${fmtT(o.firstCar)}"></label>
+<p id="msg" class="msg"></p><button class="primary" data-act="saveSettings">Speichern</button>
+${c.orders.length>1?'<button class="danger" data-act="delOrder" data-confirm="1">Diesen Auftrag löschen</button>':''}</section>`;}
+function addOrderView(){return`<section class="card"><h2>Weiterer Auftrag</h2>
+<label>Name<input id="a_name" value="Schiff ${S.cur.orders.length+1}" maxlength="30"></label>
+<label>Art<select id="a_mode"><option value="laden">Laden (an Bord)</option><option value="loeschen">Löschen (von Bord)</option></select></label>
+<label>Gesamtzahl Autos<input type="number" inputmode="numeric" id="a_total" min="1"></label>
+<label>Erstes Auto<input type="time" id="a_first" value="${fmtT(now())}"></label>
+<p id="msg" class="msg"></p><button class="primary" data-act="addOrder">Auftrag anlegen</button></section>`;}
+function archiveView(){
+  const A=S.archive;if(!A.length)return'<section class="card"><h2>Archiv</h2><p class="muted">Noch keine abgeschlossene Schicht.</p></section>';
+  let cars=0,mins=0;A.forEach(r=>r.orders.forEach(o=>{cars+=o.count;mins+=o.loadMin||0;}));
+  let h=`<section class="card"><h2>Archiv · ${A.length} Schichten</h2><p>Schnitt über alle: <b>${mins>0?r0(cars/mins*60):'–'} Autos/h</b> · ${cars} Autos</p></section>`;
+  h+=A.map((r,i)=>`<section class="card"><h2>${fmtDate(r.start)} · ${fmtT(r.start)}–${fmtT(r.end)}</h2><ul class="list">${r.orders.map(o=>`<li><b>${esc(o.name)}</b><span>${o.count}/${o.total}</span><span>${r0(o.avg)}/h</span></li>`).join('')}</ul><p class="muted small">Pause ${Math.round(r.pause)} min${r.stoer>0?' · Störungen '+Math.round(r.stoer)+' min':''}</p><button class="x" data-del-arch="${i}">Eintrag löschen</button></section>`).join('');
+  return h;}
+function footer(){return`<footer>Alle Daten bleiben nur auf diesem Gerät. Die App sendet nichts ins Internet, kein Konto, kein Tracking.<br><button class="x" data-act="wipe" data-confirm="1">Alle Daten löschen</button></footer>`;}
+
+/* ---- Aktionen ---- */
+const A={
+startShift(){const n=now(),st=parseHM(v('s_start'),n,'past'),fc=parseHM(v('s_first'),n,'past'),tot=parseInt(v('s_total'),10),p=parseInt(v('s_pause'),10);
+  if(st==null||fc==null||!(tot>0))return err('Bitte Arbeitsbeginn, Gesamtzahl und erstes Auto ausfüllen.');
+  if(fc<st)return err('Erstes Auto liegt vor dem Arbeitsbeginn.');
+  const o={id:uid(),name:v('s_name').trim()||'Schiff 1',mode:v('s_mode')||'laden',total:tot,firstCar:fc,entries:[]};
+  S.cur={start:st,plannedPause:isNaN(p)?30:Math.max(0,p),breaks:[],orders:[o],active:o.id,target:null};save();render();},
+addEntry(){const o=curOrder(),c=parseInt(v('e_count'),10);if(isNaN(c)||c<0)return err('Bitte eine Zahl eingeben.');
+  const ts=v('e_time'),t=ts?parseHM(ts,now(),'past'):now();
+  if(t<o.firstCar)return err('Uhrzeit liegt vor dem ersten Auto.');
+  const p=points(o),prev=p.filter(x=>x.t<=t).pop(),next=p.find(x=>x.t>t);
+  if(prev&&c<prev.c)return err(`Kleiner als die Meldung davor (${prev.c}). Vertippt? Dann unten die falsche Meldung löschen.`);
+  if(next&&c>next.c)return err(`Größer als die spätere Meldung (${next.c}).`);
+  if(c>o.total*2)return err('Deutlich über der Gesamtzahl – vertippt?');
+  o.entries.push({t,c});o.entries.sort((a,b)=>a.t-b.t);save();render();},
+copy(){const o=curOrder(),t=shareText(o,stats(o));const done=()=>err('');
+  try{navigator.clipboard.writeText(t).then(()=>flash('Kopiert'),()=>flash('Kopieren nicht möglich – Text oben markieren.'));}catch(e){flash('Kopieren nicht möglich – Text oben markieren.');}},
+saveSettings(){const c=S.cur,o=curOrder(),st=parseHM(v('c_start'),c.start,'near'),fc=parseHM(v('c_first'),o.firstCar,'near'),tot=parseInt(v('c_total'),10),p=parseInt(v('c_pause'),10);
+  if(st==null||fc==null||!(tot>0)||isNaN(p))return err('Bitte alle Felder ausfüllen.');
+  if(o.entries.length&&fc>o.entries[0].t)return err('Erstes Auto liegt nach der ersten Meldung.');
+  c.start=st;c.plannedPause=Math.max(0,p);o.name=v('c_name').trim()||o.name;o.mode=v('c_mode')||'laden';if(tot!==o.total)(o.changes=o.changes||[]).push({t:now(),from:o.total,to:tot});o.total=tot;o.firstCar=fc;save();view='main';render();},
+addOrder(){const tot=parseInt(v('a_total'),10),fc=parseHM(v('a_first'),now(),'past');if(!(tot>0)||fc==null)return err('Bitte Gesamtzahl und erstes Auto angeben.');
+  const o={id:uid(),name:v('a_name').trim()||'Auftrag',mode:v('a_mode')||'laden',total:tot,firstCar:fc,entries:[]};S.cur.orders.push(o);S.cur.active=o.id;save();view='main';render();},
+delOrder(){const c=S.cur;c.orders=c.orders.filter(o=>o.id!==c.active);c.active=c.orders[0].id;save();view='main';render();},
+endShift(){const c=S.cur;let end=c.start;
+  const orders=c.orders.map(o=>{const s=stats(o);end=Math.max(end,s.last.t);return{name:o.name,total:o.total,count:s.count,avg:s.avg,loadMin:s.loadMin};});
+  S.archive.unshift({start:c.start,end,pause:breakSum('pause'),stoer:breakSum('stoerung'),orders});S.archive=S.archive.slice(0,200);S.cur=null;view='main';save();render();},
+addBreak(){const e=m=>{const x=el('bmsg');if(x)x.textContent=m;};const c=S.cur,n=now(),type=v('b_type')||'pause';
+  const st=parseHM(v('b_start'),n,'near');if(st==null)return e('Bitte den Beginn eintragen.');
+  let en=null;if(v('b_end')){en=parseHM(v('b_end'),st,'near');if(en<=st)en+=1440*MIN;if(en-st>720*MIN)return e('Ende passt nicht zum Beginn.');}
+  if(en==null&&st>n)return e('Für eine Pause im Voraus bitte auch das Ende eintragen.');
+  const clash=c.breaks.some(b=>{const be=b.end??Math.max(n,b.start+MIN),ne=en??Math.max(n,st+MIN);return st<be&&ne>b.start;});
+  if(clash)return e('Überschneidet sich mit einer eingetragenen Pause/Störung.');
+  c.breaks.push({type,start:st,end:en});c.breaks.sort((a,b)=>a.start-b.start);save();render();},
+toggleTotal(){editTotal=!editTotal;render();},
+saveTotal(){const o=curOrder(),t=parseInt(v('t_total'),10),x=el('tmsg');
+  if(!(t>0)){if(x)x.textContent='Bitte eine gültige Zahl eingeben.';return;}
+  const s=stats(o);if(t<s.count){if(x)x.textContent=`Kleiner als bereits ${verb(o)} (${s.count}).`;return;}
+  if(t!==o.total){(o.changes=o.changes||[]).push({t:now(),from:o.total,to:t});o.total=t;}
+  editTotal=false;save();render();},
+wipe(){S={cur:null,archive:[]};try{localStorage.removeItem(KEY);}catch(e){}view='main';render();}
+};
+function flash(m){const e=el('msg');if(e){e.style.color='var(--ok)';e.textContent=m;setTimeout(()=>{e.textContent='';e.style.color='';},2500);}}
+function endBreak(i){const b=S.cur.breaks[i],x=el('be_'+i);if(!b||!x||!x.value)return;let en=parseHM(x.value,b.start,'near');if(en<=b.start)en+=1440*MIN;b.end=en;save();render();}
+function toggleBreak(type){const br=activeBreak(),n=now();if(br){br.end=n;if(br.type===type){save();render();return;}}S.cur.breaks.push({type,start:n,end:null});save();render();}
+function arm(btn,fn){if(btn.dataset.armed){fn();return;}btn.dataset.armed='1';const old=btn.textContent;btn.textContent='Sicher? Nochmal tippen';btn.classList.add('armed');
+  setTimeout(()=>{if(btn.isConnected){delete btn.dataset.armed;btn.textContent=old;btn.classList.remove('armed');}},3000);}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+  if(d.go){view=d.go;render();window.scrollTo(0,0);return;}
+  if(d.order){S.cur.active=d.order;save();render();return;}
+  if(d.step){const i=el('t_total');if(i)i.value=Math.max(1,(parseInt(i.value,10)||0)+ +d.step);return;}
+  if(d.endBreak){endBreak(+d.endBreak);return;}
+  if(d.delEntry){arm(b,()=>{const o=curOrder();o.entries=o.entries.filter(x=>x.t!==+d.delEntry);save();render();});return;}
+  if(d.delBreak){arm(b,()=>{S.cur.breaks.splice(+d.delBreak,1);save();render();});return;}
+  if(d.delArch){arm(b,()=>{S.archive.splice(+d.delArch,1);save();render();});return;}
+  if(d.act&&A[d.act]){if(d.confirm)arm(b,A[d.act]);else A[d.act]();}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='e_count'){e.preventDefault();A.addEntry();}});
+document.addEventListener('change',e=>{if(e.target.id==='z_time'){const t=e.target.value;S.cur.target=t?parseHM(t,now(),'future'):null;save();render();}});
+const tick=()=>{const ae=document.activeElement;if(ae&&ae.tagName==='INPUT')return;render();};
+setInterval(tick,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
+render();
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.endsWith('claude.ai'))navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
+}
+</script>
+</body>
+</html>
