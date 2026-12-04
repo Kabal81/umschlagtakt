@@ -76,6 +76,11 @@ footer button{min-height:44px;font-size:14px;margin-top:6px}
 <script>
 {
 const KEY='ladezaehler.v1', MIN=60000;
+const DKEY='umschlagtakt.draft';let draft={};try{draft=JSON.parse(sessionStorage.getItem(DKEY)||'{}')||{};}catch(e){draft={};}
+function saveDraft(){try{sessionStorage.setItem(DKEY,JSON.stringify(draft));}catch(e){}}
+function clearDraft(){draft={};saveDraft();}
+function dropDraft(pre){for(const k in draft)if(k.startsWith(pre))delete draft[k];saveDraft();}
+function restoreDraft(){for(const k in draft){const f=el(k);if(f&&!f.dataset.restored){f.value=draft[k];f.dataset.restored='1';}}}
 let S=load(), view='main', editTotal=false;
 function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r);}catch(e){}return{cur:null,archive:[]};}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -102,19 +107,20 @@ function err(m){const e=el('msg');if(e)e.textContent=m;}
 function overlap(a,b){let s=0;const n=now();for(const br of S.cur.breaks){const e=br.end??n;const lo=Math.max(a,br.start),hi=Math.min(b,e);if(hi>lo)s+=hi-lo;}return s;}
 function effMin(a,b){return b<=a?0:(b-a-overlap(a,b))/MIN;}
 function breakSum(type){let s=0;const n=now();for(const b of S.cur.breaks)if(b.type===type)s+=(b.end??n)-b.start;return s/MIN;}
-function points(o){return[{t:o.firstCar,c:0},...o.entries.slice().sort((x,y)=>x.t-y.t)];}
+const fc0=o=>o.firstCar??o.ref??S.cur.start;
+function points(o){return[{t:fc0(o),c:0},...o.entries.slice().sort((x,y)=>x.t-y.t)];}
 function countAt(p,t){if(t<=p[0].t)return 0;for(let i=1;i<p.length;i++){if(t<=p[i].t){const a=p[i-1],b=p[i],sp=effMin(a.t,b.t);if(sp<=0)return b.c;return a.c+(b.c-a.c)*effMin(a.t,t)/sp;}}return p[p.length-1].c;}
 function stats(o){
   const c=S.cur,p=points(o),last=p[p.length-1],count=last.c,remaining=Math.max(0,o.total-count);
-  const loadMin=effMin(o.firstCar,last.t);
+  const loadMin=effMin(fc0(o),last.t);
   const avg=(p.length>1&&loadMin>0)?count/loadMin*60:null;
-  const t0=Math.max(o.firstCar,last.t-60*MIN),wm=effMin(t0,last.t);
+  const t0=Math.max(fc0(o),last.t-60*MIN),wm=effMin(t0,last.t);
   const lh=(p.length>1&&wm>=10)?(count-countAt(p,t0))/wm*60:null;
   const pending=Math.max(0,c.plannedPause-breakSum('pause'));
   const eta=rate=>{if(remaining===0)return last.t;if(!rate||rate<=0)return null;const rest=Math.max(0,remaining/rate*60-effMin(last.t,now()));return now()+(rest+pending+futureMin())*MIN;};
   const bins=[];
-  if(p.length>1){const h=new Date(o.firstCar);h.setMinutes(0,0,0);let hs=h.getTime();
-    while(hs<last.t){const he=hs+60*MIN,a=Math.max(hs,o.firstCar),b=Math.min(he,last.t),m=effMin(a,b),cars=countAt(p,b)-countAt(p,a);
+  if(p.length>1){const h=new Date(fc0(o));h.setMinutes(0,0,0);let hs=h.getTime();
+    while(hs<last.t){const he=hs+60*MIN,a=Math.max(hs,fc0(o)),b=Math.min(he,last.t),m=effMin(a,b),cars=countAt(p,b)-countAt(p,a);
       bins.push({hs,cars,rate:m>=5?cars/m*60:null,partial:b<he});hs=he;}}
   return{p,last,count,remaining,loadMin,avg,lh,pending,etaAvg:eta(avg),etaLh:eta(lh),bins};}
 const verb=o=>o.mode==='loeschen'?'gelöscht':'geladen';
@@ -131,7 +137,7 @@ function render(){
   else if(view==='settings')h+=settingsView();
   else if(view==='addOrder')h+=addOrderView();
   else h+=mainView();
-  a.innerHTML=h+footer();}
+  a.innerHTML=h+footer();restoreDraft();}
 function hdr(){
   const sub=S.cur?fmtDate(S.cur.start)+' · Beginn '+fmtT(S.cur.start):'Keine laufende Schicht';
   let nav='';
@@ -143,7 +149,7 @@ function setupView(){return`<section class="card"><h2>Neue Schicht</h2>
 <label>Auftrag / Schiff<input id="s_name" value="Schiff 1" maxlength="30"></label>
 <label>Gesamtzahl Autos<input type="number" inputmode="numeric" id="s_total" min="1"></label>
 <label>Art<select id="s_mode"><option value="laden">Laden (an Bord)</option><option value="loeschen">Löschen (von Bord)</option></select></label>
-<label>Erstes Auto<input type="time" id="s_first"></label>
+<label>Erstes Auto (optional, später eintragbar)<input type="time" id="s_first"></label>
 <label>Geplante Pause (Minuten)<input type="number" inputmode="numeric" id="s_pause" value="30" min="0"></label>
 <p id="msg" class="msg"></p><button class="primary" data-act="startShift">Schicht starten</button></section>`;}
 function mainView(){
@@ -161,6 +167,7 @@ function mainView(){
   let f=`Arbeitszeit bisher <b>${fmtDur((n-c.start)/MIN-pTaken)}</b> · Pause <b>${Math.round(pTaken)}/${c.plannedPause} min</b>${st>0?` · Störungen <b>${Math.round(st)} min</b>`:''}`;
   if(s.etaAvg&&s.remaining>0){const work=(s.etaAvg-c.start)/MIN-Math.max(c.plannedPause,breakSum('pause'))-breakSum('stoerung');f+=` · bis Ende <b>${fmtDur(work)}</b>`;if(work>600)f+=`<br><span class="warnline">Achtung: über 10 h Arbeitszeit.</span>`;}
   h+=`<p class="facts">${f}</p>`;
+  if(o.firstCar==null)h+=`<section class="card"><h2>Erstes Auto</h2><p class="muted small" style="margin-top:0">Noch nicht eingetragen – gerechnet wird ab ${o.ref?'Anlage des Auftrags':'Arbeitsbeginn'} (${fmtT(fc0(o))} Uhr).</p><div class="entry"><input type="time" id="f_first"><button class="primary" data-act="setFirst">Eintragen</button></div><p id="fmsg" class="msg"></p></section>`;
   h+=`<section class="card"><h2>Aktuelle Zahl melden</h2><div class="entry"><input type="number" inputmode="numeric" id="e_count" placeholder="z. B. ${s.count+50}" min="0" enterkeyhint="done"><button class="primary" data-act="addEntry">Melden</button></div>
 <details><summary>Andere Uhrzeit (nachtragen)</summary><input type="time" id="e_time"></details><p id="msg" class="msg"></p>
 </section>`;
@@ -205,14 +212,14 @@ function settingsView(){const c=S.cur,o=curOrder();return`<section class="card">
 <h2>Auftrag</h2><label>Name<input id="c_name" value="${esc(o.name)}" maxlength="30"></label>
 <label>Art<select id="c_mode"><option value="laden"${o.mode!=='loeschen'?' selected':''}>Laden (an Bord)</option><option value="loeschen"${o.mode==='loeschen'?' selected':''}>Löschen (von Bord)</option></select></label>
 <label>Gesamtzahl Autos<input type="number" inputmode="numeric" id="c_total" value="${o.total}" min="1"></label>
-<label>Erstes Auto<input type="time" id="c_first" value="${fmtT(o.firstCar)}"></label>
+<label>Erstes Auto (leer = ab ${o.ref?'Anlage des Auftrags':'Arbeitsbeginn'})<input type="time" id="c_first" value="${o.firstCar!=null?fmtT(o.firstCar):''}"></label>
 <p id="msg" class="msg"></p><button class="primary" data-act="saveSettings">Speichern</button>
 ${c.orders.length>1?'<button class="danger" data-act="delOrder" data-confirm="1">Diesen Auftrag löschen</button>':''}</section>`;}
 function addOrderView(){return`<section class="card"><h2>Weiterer Auftrag</h2>
 <label>Name<input id="a_name" value="Schiff ${S.cur.orders.length+1}" maxlength="30"></label>
 <label>Art<select id="a_mode"><option value="laden">Laden (an Bord)</option><option value="loeschen">Löschen (von Bord)</option></select></label>
 <label>Gesamtzahl Autos<input type="number" inputmode="numeric" id="a_total" min="1"></label>
-<label>Erstes Auto<input type="time" id="a_first" value="${fmtT(now())}"></label>
+<label>Erstes Auto (optional, später eintragbar)<input type="time" id="a_first"></label>
 <p id="msg" class="msg"></p><button class="primary" data-act="addOrder">Auftrag anlegen</button></section>`;}
 function archiveView(){
   const A=S.archive;if(!A.length)return'<section class="card"><h2>Archiv</h2><p class="muted">Noch keine abgeschlossene Schicht.</p></section>';
@@ -224,14 +231,14 @@ function footer(){return`<footer>Alle Daten bleiben nur auf diesem Gerät. Die A
 
 /* ---- Aktionen ---- */
 const A={
-startShift(){const n=now(),st=parseHM(v('s_start'),n,'past'),fc=parseHM(v('s_first'),n,'past'),tot=parseInt(v('s_total'),10),p=parseInt(v('s_pause'),10);
-  if(st==null||fc==null||!(tot>0))return err('Bitte Arbeitsbeginn, Gesamtzahl und erstes Auto ausfüllen.');
-  if(fc<st)return err('Erstes Auto liegt vor dem Arbeitsbeginn.');
-  const o={id:uid(),name:v('s_name').trim()||'Schiff 1',mode:v('s_mode')||'laden',total:tot,firstCar:fc,entries:[]};
+startShift(){const n=now(),st=parseHM(v('s_start'),n,'past'),fc=v('s_first')?parseHM(v('s_first'),n,'past'):null,tot=parseInt(v('s_total'),10),p=parseInt(v('s_pause'),10);
+  if(st==null||!(tot>0))return err('Bitte Arbeitsbeginn und Gesamtzahl ausfüllen.');
+  if(fc!=null&&fc<st)return err('Erstes Auto liegt vor dem Arbeitsbeginn.');
+  const o={id:uid(),name:v('s_name').trim()||'Schiff 1',mode:v('s_mode')||'laden',total:tot,firstCar:fc,entries:[]};clearDraft();
   S.cur={start:st,plannedPause:isNaN(p)?30:Math.max(0,p),breaks:[],orders:[o],active:o.id,target:null};save();render();},
 addEntry(){const o=curOrder(),c=parseInt(v('e_count'),10);if(isNaN(c)||c<0)return err('Bitte eine Zahl eingeben.');
   const ts=v('e_time'),t=ts?parseHM(ts,now(),'past'):now();
-  if(t<o.firstCar)return err('Uhrzeit liegt vor dem ersten Auto.');
+  if(t<fc0(o))return err(o.firstCar==null?'Uhrzeit liegt vor dem Arbeitsbeginn.':'Uhrzeit liegt vor dem ersten Auto.');
   const p=points(o),prev=p.filter(x=>x.t<=t).pop(),next=p.find(x=>x.t>t);
   if(prev&&c<prev.c)return err(`Kleiner als die Meldung davor (${prev.c}). Vertippt? Dann unten die falsche Meldung löschen.`);
   if(next&&c>next.c)return err(`Größer als die spätere Meldung (${next.c}).`);
@@ -239,12 +246,12 @@ addEntry(){const o=curOrder(),c=parseInt(v('e_count'),10);if(isNaN(c)||c<0)retur
   o.entries.push({t,c});o.entries.sort((a,b)=>a.t-b.t);save();render();},
 copy(){const o=curOrder(),t=shareText(o,stats(o));const done=()=>err('');
   try{navigator.clipboard.writeText(t).then(()=>flash('Kopiert'),()=>flash('Kopieren nicht möglich – Text oben markieren.'));}catch(e){flash('Kopieren nicht möglich – Text oben markieren.');}},
-saveSettings(){const c=S.cur,o=curOrder(),st=parseHM(v('c_start'),c.start,'near'),fc=parseHM(v('c_first'),o.firstCar,'near'),tot=parseInt(v('c_total'),10),p=parseInt(v('c_pause'),10);
-  if(st==null||fc==null||!(tot>0)||isNaN(p))return err('Bitte alle Felder ausfüllen.');
-  if(o.entries.length&&fc>o.entries[0].t)return err('Erstes Auto liegt nach der ersten Meldung.');
-  c.start=st;c.plannedPause=Math.max(0,p);o.name=v('c_name').trim()||o.name;o.mode=v('c_mode')||'laden';if(tot!==o.total)(o.changes=o.changes||[]).push({t:now(),from:o.total,to:tot});o.total=tot;o.firstCar=fc;save();view='main';render();},
-addOrder(){const tot=parseInt(v('a_total'),10),fc=parseHM(v('a_first'),now(),'past');if(!(tot>0)||fc==null)return err('Bitte Gesamtzahl und erstes Auto angeben.');
-  const o={id:uid(),name:v('a_name').trim()||'Auftrag',mode:v('a_mode')||'laden',total:tot,firstCar:fc,entries:[]};S.cur.orders.push(o);S.cur.active=o.id;save();view='main';render();},
+saveSettings(){const c=S.cur,o=curOrder(),st=parseHM(v('c_start'),c.start,'near'),fc=v('c_first')?parseHM(v('c_first'),fc0(o),'near'):null,tot=parseInt(v('c_total'),10),p=parseInt(v('c_pause'),10);
+  if(st==null||!(tot>0)||isNaN(p))return err('Bitte Arbeitsbeginn, Gesamtzahl und Pause ausfüllen.');
+  if(fc!=null&&o.entries.length&&fc>o.entries[0].t)return err('Erstes Auto liegt nach der ersten Meldung.');
+  c.start=st;c.plannedPause=Math.max(0,p);o.name=v('c_name').trim()||o.name;o.mode=v('c_mode')||'laden';if(tot!==o.total)(o.changes=o.changes||[]).push({t:now(),from:o.total,to:tot});o.total=tot;o.firstCar=fc;dropDraft('c_');save();view='main';render();},
+addOrder(){const tot=parseInt(v('a_total'),10),fc=v('a_first')?parseHM(v('a_first'),now(),'past'):null;if(!(tot>0))return err('Bitte die Gesamtzahl angeben.');
+  const o={id:uid(),name:v('a_name').trim()||'Auftrag',mode:v('a_mode')||'laden',total:tot,firstCar:fc,ref:now(),entries:[]};clearDraft();S.cur.orders.push(o);S.cur.active=o.id;save();view='main';render();},
 delOrder(){const c=S.cur;c.orders=c.orders.filter(o=>o.id!==c.active);c.active=c.orders[0].id;save();view='main';render();},
 endShift(){const c=S.cur;let end=c.start;
   const orders=c.orders.map(o=>{const s=stats(o);end=Math.max(end,s.last.t);return{name:o.name,total:o.total,count:s.count,avg:s.avg,loadMin:s.loadMin};});
@@ -255,13 +262,17 @@ addBreak(){const e=m=>{const x=el('bmsg');if(x)x.textContent=m;};const c=S.cur,n
   if(en==null&&st>n)return e('Für eine Pause im Voraus bitte auch das Ende eintragen.');
   const clash=c.breaks.some(b=>{const be=b.end??Math.max(n,b.start+MIN),ne=en??Math.max(n,st+MIN);return st<be&&ne>b.start;});
   if(clash)return e('Überschneidet sich mit einer eingetragenen Pause/Störung.');
-  c.breaks.push({type,start:st,end:en});c.breaks.sort((a,b)=>a.start-b.start);save();render();},
-toggleTotal(){editTotal=!editTotal;render();},
+  c.breaks.push({type,start:st,end:en});c.breaks.sort((a,b)=>a.start-b.start);dropDraft('b_');save();render();},
+toggleTotal(){editTotal=!editTotal;if(!editTotal)dropDraft('t_');render();},
 saveTotal(){const o=curOrder(),t=parseInt(v('t_total'),10),x=el('tmsg');
   if(!(t>0)){if(x)x.textContent='Bitte eine gültige Zahl eingeben.';return;}
   const s=stats(o);if(t<s.count){if(x)x.textContent=`Kleiner als bereits ${verb(o)} (${s.count}).`;return;}
   if(t!==o.total){(o.changes=o.changes||[]).push({t:now(),from:o.total,to:t});o.total=t;}
-  editTotal=false;save();render();},
+  editTotal=false;dropDraft('t_');save();render();},
+setFirst(){const o=curOrder(),x=el('fmsg'),e=m=>{if(x)x.textContent=m;};if(!v('f_first'))return e('Bitte eine Uhrzeit wählen.');
+  const t=parseHM(v('f_first'),fc0(o),'near');if(t<S.cur.start)return e('Liegt vor dem Arbeitsbeginn.');
+  if(o.entries.length&&t>o.entries[0].t)return e('Liegt nach der ersten Meldung ('+fmtT(o.entries[0].t)+').');
+  o.firstCar=t;delete draft.f_first;save();render();},
 wipe(){S={cur:null,archive:[]};try{localStorage.removeItem(KEY);}catch(e){}view='main';render();}
 };
 function flash(m){const e=el('msg');if(e){e.style.color='var(--ok)';e.textContent=m;setTimeout(()=>{e.textContent='';e.style.color='';},2500);}}
@@ -272,7 +283,7 @@ function arm(btn,fn){if(btn.dataset.armed){fn();return;}btn.dataset.armed='1';co
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
-  if(d.go){view=d.go;render();window.scrollTo(0,0);return;}
+  if(d.go){if(view==='settings')dropDraft('c_');view=d.go;render();window.scrollTo(0,0);return;}
   if(d.order){S.cur.active=d.order;save();render();return;}
   if(d.step){const i=el('t_total');if(i)i.value=Math.max(1,(parseInt(i.value,10)||0)+ +d.step);return;}
   if(d.endBreak){endBreak(+d.endBreak);return;}
@@ -282,8 +293,10 @@ document.addEventListener('click',e=>{
   if(d.act&&A[d.act]){if(d.confirm)arm(b,A[d.act]);else A[d.act]();}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='e_count'){e.preventDefault();A.addEntry();}});
+const TRACK=/^(s_|a_|c_|b_|t_|f_)/;
+document.addEventListener('input',e=>{const t=e.target;if(t.id&&TRACK.test(t.id)){draft[t.id]=t.value;saveDraft();}});
 document.addEventListener('change',e=>{if(e.target.id==='z_time'){const t=e.target.value;S.cur.target=t?parseHM(t,now(),'future'):null;save();render();}});
-const tick=()=>{const ae=document.activeElement;if(ae&&ae.tagName==='INPUT')return;render();};
+const tick=()=>{const ae=document.activeElement;if(ae&&/^(INPUT|SELECT)$/.test(ae.tagName))return;if(!S.cur||view!=='main')return;render();};
 setInterval(tick,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
 render();
