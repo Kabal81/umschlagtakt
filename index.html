@@ -51,7 +51,6 @@ button.small{min-height:44px;font-size:15px;padding:6px 12px}
 .facts b{color:var(--ink);font-weight:650}
 .banner{padding:12px 14px;border-radius:14px;margin-bottom:12px;font-weight:700;color:#fff}
 .banner.pause{background:var(--blue)}.banner.stoerung{background:var(--red)}
-button.on{background:var(--blue);color:#fff;border:0}button.on.warn{background:var(--red)}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}.tab{min-height:44px;white-space:nowrap;flex:none}.tab.on{background:var(--ink);color:var(--bg);border:0}
 .list{list-style:none;margin:0 0 12px;padding:0}.list li{display:flex;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.list li span{color:var(--mut);white-space:nowrap}.list li b{flex:1}
 .x{min-height:44px;padding:6px 12px;background:transparent;font-size:15px}
@@ -86,7 +85,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </script>
 <script>
 {
-const KEY='ladezaehler.v1', MIN=60000;
+const KEY='ladezaehler.v1', MIN=60000; // Schlüssel bleibt aus Kompatibilität; Datenformat steht in S.v
 const DKEY='umschlagtakt.draft';let draft={};try{draft=JSON.parse(sessionStorage.getItem(DKEY)||'{}')||{};}catch(e){draft={};}
 function saveDraft(){try{sessionStorage.setItem(DKEY,JSON.stringify(draft));}catch(e){}}
 function dropDraft(pre){for(const k in draft)if(!pre||k.startsWith(pre))delete draft[k];saveDraft();}
@@ -172,7 +171,7 @@ function b64d(x){x=x.replace(/-/g,'+').replace(/_/g,'/');while(x.length%4)x+='='
 function handoverURL(s){const d={v:1,i:s.id,n:s.name,t:lastT(s),p:s.parts.map(p=>[p.mode==='loeschen'?'e':'l',p.total,lastC(p)])};if(s.note)d.o=s.note;
   return location.origin+location.pathname+'#u='+b64e(JSON.stringify(d));}
 function decodeHandover(txt){try{const m=/[#&]u=([A-Za-z0-9_-]+)/.exec(txt||'');const d=JSON.parse(b64d(m?m[1]:String(txt).trim()));
-  if(d&&d.v===1&&typeof d.i==='string'&&Array.isArray(d.p)&&d.p.length&&d.p.every(x=>Array.isArray(x)&&(x[0]==='e'||x[0]==='l')&&x[1]>0&&x[2]>=0))return d;}catch(e){}return null;}
+  if(d&&d.v===1&&/^[a-z0-9]{1,24}$/i.test(d.i)&&Number.isFinite(+d.t)&&Array.isArray(d.p)&&d.p.length<=2&&d.p.length&&d.p.every(x=>Array.isArray(x)&&(x[0]==='e'||x[0]==='l')&&x[1]>0&&x[2]>=0))return d;}catch(e){}return null;}
 function qrSvg(text){try{const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),m=4,sz=n+2*m;let d='';
   for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+m} ${r+m}h1v1h-1z`;
   return`<svg viewBox="0 0 ${sz} ${sz}" shape-rendering="crispEdges" role="img" aria-label="QR-Code für die Übergabe"><rect width="${sz}" height="${sz}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;}
@@ -235,42 +234,46 @@ function setupView(){
   return h+`<p id="msg" class="msg"></p><button class="primary" data-act="startShift">Schicht starten</button></section><section class="card">${receiveBtn}</section>`;}
 function addShipView(){return`<section class="card"><h2>Weiteres Schiff</h2>${shipFields('n')}<p id="msg" class="msg"></p><button class="primary" data-act="addShip">Schiff anlegen</button></section><section class="card">${receiveBtn}</section>`;}
 function mainView(){
-  const sh=S.shift,{s,p}=cur();
-  let h=`<div class="tabs">${S.ships.map(x=>`<button class="tab ${s&&x.id===s.id?'on':''}" data-ship="${x.id}">${esc(x.name)}</button>`).join('')}<button class="tab" data-go="addShip">+ Schiff</button></div>`;
-  if(!s)return h+`<section class="card"><p class="muted">Kein offenes Schiff.</p><button class="primary" data-go="addShip">Schiff anlegen</button></section><section class="card">${receiveBtn}</section>${endShiftCard()}`;
-  const st=stats(s,p),br=activeBreak(),vb=verb(p.mode);
-  if(s.parts.length>1)h+=`<div class="seg">${s.parts.map(x=>`<button class="${x===p?'on':''}" data-part="${x.mode}">${MODES[x.mode]} <small>${lastC(x)}/${x.total}</small></button>`).join('')}</div>`;
-  if(br)h+=`<div class="banner ${br.type}">${br.type==='pause'?'Pause':'Störung'} seit ${fmtT(br.start)}${br.end?' bis '+fmtT(br.end):''} · ${Math.round((now()-br.start)/MIN)} min</div>`;
-  const pct=Math.min(100,st.count/p.total*100),ss=shipStats(s,p,st);
-  h+=`<section class="hero"><div class="count"><span>${st.count}</span> / ${p.total}</div><div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div><div class="row"><span>${vb} · offen <b>${st.remaining}</b></span><span>Stand ${fmtDT(st.last.t)} Uhr</span></div>`;
-  if(ss)h+=`<div class="row sub2"><span>Schiff gesamt offen <b>${ss.remaining}</b></span><span>${ss.remaining===0?'Schiff fertig':(ss.eta?'Ende Schiff ca. '+fmtT(ss.eta)+' Uhr':'')}</span></div>`;
-  h+=`<div class="hb"><button class="hbtn" data-act="toggleTotal">${editTotal?'Abbrechen':'Gesamtzahl'}</button><button class="hbtn" data-go="handover">Übergabe</button></div></section>`;
-  if(editTotal)h+=`<section class="card"><h2>Gesamtzahl ${MODES[p.mode]} korrigieren</h2><div class="step"><button data-step="-1" aria-label="Eins weniger">−</button><input type="number" inputmode="numeric" id="t_total" value="${p.total}" min="1"><button data-step="1" aria-label="Eins mehr">+</button></div>
+  const{s,p}=cur();
+  const tabs=`<div class="tabs">${S.ships.map(x=>`<button class="tab ${s&&x.id===s.id?'on':''}" data-ship="${x.id}">${esc(x.name)}</button>`).join('')}<button class="tab" data-go="addShip">+ Schiff</button></div>`;
+  if(!s)return tabs+`<section class="card"><p class="muted">Kein offenes Schiff.</p><button class="primary" data-go="addShip">Schiff anlegen</button></section><section class="card">${receiveBtn}</section>`+endShiftCard();
+  const st=stats(s,p),ss=shipStats(s,p,st);
+  return tabs+partSwitch(s,p)+breakBanner()+heroCard(p,st,ss)+(editTotal?totalCard(p):'')+rateTiles(p,st)+shiftFacts(p,st)
+    +firstCarCard(s,p,st)+entryCard(p,st)+breakCard()+targetCard(st)+chartCard(st)+shareCard(s,p,st,ss)+historyCard(s,p)+endShiftCard();}
+const partSwitch=(s,p)=>s.parts.length<2?'':`<div class="seg">${s.parts.map(x=>`<button class="${x===p?'on':''}" data-part="${x.mode}">${MODES[x.mode]} <small>${lastC(x)}/${x.total}</small></button>`).join('')}</div>`;
+function breakBanner(){const br=activeBreak();return br?`<div class="banner ${br.type}">${br.type==='pause'?'Pause':'Störung'} seit ${fmtT(br.start)}${br.end?' bis '+fmtT(br.end):''} · ${Math.round((now()-br.start)/MIN)} min</div>`:'';}
+function heroCard(p,st,ss){const pct=Math.min(100,st.count/p.total*100);
+  return`<section class="hero"><div class="count"><span>${st.count}</span> / ${p.total}</div><div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div><div class="row"><span>${verb(p.mode)} · offen <b>${st.remaining}</b></span><span>Stand ${fmtDT(st.last.t)} Uhr</span></div>`
+  +(ss?`<div class="row sub2"><span>Schiff gesamt offen <b>${ss.remaining}</b></span><span>${ss.remaining===0?'Schiff fertig':(ss.eta?'Ende Schiff ca. '+fmtT(ss.eta)+' Uhr':'')}</span></div>`:'')
+  +`<div class="hb"><button class="hbtn" data-act="toggleTotal">${editTotal?'Abbrechen':'Gesamtzahl'}</button><button class="hbtn" data-go="handover">Übergabe</button></div></section>`;}
+const totalCard=p=>`<section class="card"><h2>Gesamtzahl ${MODES[p.mode]} korrigieren</h2><div class="step"><button data-step="-1" aria-label="Eins weniger">−</button><input type="number" inputmode="numeric" id="t_total" value="${p.total}" min="1"><button data-step="1" aria-label="Eins mehr">+</button></div>
 <p class="muted small">Zum Beispiel wenn ein Auto stehen bleibt. Bisher: ${p.total}.</p><p id="tmsg" class="msg"></p><button class="primary" data-act="saveTotal">Übernehmen</button></section>`;
-  const etaTxt=st.remaining===0?'fertig':(st.etaAvg?fmtT(st.etaAvg)+' Uhr':'–');
-  const etaSub=[];if(st.remaining>0&&st.etaLh)etaSub.push('bei Tempo letzte Std.: '+fmtT(st.etaLh)+' Uhr');if(st.remaining>0&&st.pending>0)etaSub.push('inkl. '+Math.round(st.pending)+' min Pause');
-  h+=`<section class="grid"><div class="tile"><small>Schnitt Schicht</small><b>${r0(st.avg)}</b><small>Autos/h</small></div><div class="tile"><small>Letzte Stunde</small><b>${r0(st.lh)}</b><small>Autos/h</small></div><div class="tile wide"><small>${MODES[p.mode]} voraussichtlich fertig</small><b>${etaTxt}</b><small>${etaSub.join(' · ')}</small></div></section>`;
-  const n=now(),pT=takenNow('pause'),sT=takenNow('stoerung');
-  let f=`Diese Schicht <b>${st.shiftCount}</b> ${vb} · Arbeitszeit <b>${fmtDur((n-sh.start)/MIN-pT)}</b> · Pause <b>${Math.round(pT)}/${sh.plannedPause} min</b>${sT>0?` · Störungen <b>${Math.round(sT)} min</b>`:''}`;
+function rateTiles(p,st){
+  const eta=st.remaining===0?'fertig':(st.etaAvg?fmtT(st.etaAvg)+' Uhr':'–'),sub=[];
+  if(st.remaining>0&&st.etaLh)sub.push('bei Tempo letzte Std.: '+fmtT(st.etaLh)+' Uhr');
+  if(st.remaining>0&&st.pending>0)sub.push('inkl. '+Math.round(st.pending)+' min Pause');
+  return`<section class="grid"><div class="tile"><small>Schnitt Schicht</small><b>${r0(st.avg)}</b><small>Autos/h</small></div><div class="tile"><small>Letzte Stunde</small><b>${r0(st.lh)}</b><small>Autos/h</small></div><div class="tile wide"><small>${MODES[p.mode]} voraussichtlich fertig</small><b>${eta}</b><small>${sub.join(' · ')}</small></div></section>`;}
+function shiftFacts(p,st){const sh=S.shift,pT=takenNow('pause'),sT=takenNow('stoerung');
+  let f=`Diese Schicht <b>${st.shiftCount}</b> ${verb(p.mode)} · Arbeitszeit <b>${fmtDur((now()-sh.start)/MIN-pT)}</b> · Pause <b>${Math.round(pT)}/${sh.plannedPause} min</b>${sT>0?` · Störungen <b>${Math.round(sT)} min</b>`:''}`;
   if(st.etaAvg&&st.remaining>0){const work=(st.etaAvg-sh.start)/MIN-Math.max(sh.plannedPause,breakSum('pause'))-breakSum('stoerung');if(work>600)f+=`<br><span class="warnline">Bis zum Ende über 10 h Arbeitszeit – Rest für die nächste Schicht einplanen.</span>`;}
-  h+=`<p class="facts">${f}</p>`;
-  if(sh.first[key(s,p)]==null)h+=`<section class="card"><h2>Erstes Auto ${MODES[p.mode]} (diese Schicht)</h2><p class="muted small" style="margin-top:0">Noch nicht eingetragen – gerechnet ab ${fmtT(st.P[0].t)} Uhr.</p><div class="entry"><input type="time" id="f_first"><button class="primary" data-act="setFirst">Eintragen</button></div><p id="fmsg" class="msg"></p></section>`;
-  h+=`<section class="card"><h2>Aktuelle Zahl ${vb}</h2><div class="entry"><input type="number" inputmode="numeric" id="e_count" placeholder="z. B. ${st.count+50}" min="0" enterkeyhint="done"><button class="primary" data-act="addEntry">Melden</button></div>
+  return`<p class="facts">${f}</p>`;}
+const firstCarCard=(s,p,st)=>S.shift.first[key(s,p)]!=null?'':`<section class="card"><h2>Erstes Auto ${MODES[p.mode]} (diese Schicht)</h2><p class="muted small" style="margin-top:0">Noch nicht eingetragen – gerechnet ab ${fmtT(st.P[0].t)} Uhr.</p><div class="entry"><input type="time" id="f_first"><button class="primary" data-act="setFirst">Eintragen</button></div><p id="fmsg" class="msg"></p></section>`;
+const entryCard=(p,st)=>`<section class="card"><h2>Aktuelle Zahl ${verb(p.mode)}</h2><div class="entry"><input type="number" inputmode="numeric" id="e_count" placeholder="z. B. ${st.count+50}" min="0" enterkeyhint="done"><button class="primary" data-act="addEntry">Melden</button></div>
 <details><summary>Andere Uhrzeit (nachtragen)</summary><input type="time" id="e_time"></details><p id="msg" class="msg"></p></section>`;
-  h+=`<section class="card"><h2>Pause / Störung eintragen</h2><label>Art<select id="b_type"><option value="pause">Pause</option><option value="stoerung">Störung / Wartezeit</option></select></label>
+const breakCard=()=>`<section class="card"><h2>Pause / Störung eintragen</h2><label>Art<select id="b_type"><option value="pause">Pause</option><option value="stoerung">Störung / Wartezeit</option></select></label>
 <div class="btns" style="margin-top:0"><label>Beginn<input type="time" id="b_start"></label><label>Ende<input type="time" id="b_end"></label></div>
 <p class="muted small" style="margin:0 0 10px">Ende leer lassen, wenn es noch läuft. Geht auch im Voraus, z. B. 10:00–10:30.</p><p id="bmsg" class="msg"></p><button class="primary" data-act="addBreak">Eintragen</button></section>`;
-  h+=`<section class="card"><h2>Zielzeit / Schichtende</h2><input type="time" id="z_time" value="${sh.target?fmtT(sh.target):''}"><p>${targetText(st,p)}</p></section>`;
-  h+=`<section class="card"><h2>Stündlicher Schnitt</h2>${chart(st)}<p class="muted small">Autos/h je Stunde dieser Schicht, Pausen und Störungen herausgerechnet. Blass = laufende Stunde, gestrichelt = Schichtschnitt.</p></section>`;
-  const txt=shareText(s,p,st,ss);
-  h+=`<section class="card"><h2>Stand per SMS</h2><p class="share">${esc(txt)}</p><div class="btns"><a class="btn" href="sms:?body=${encodeURIComponent(txt)}">SMS öffnen</a><button data-act="copy">Kopieren</button></div></section>`;
-  h+=`<section class="card"><h2>Meldungen · ${MODES[p.mode]}</h2><ul class="list">${sorted(p).reverse().map(e=>`<li><span>${fmtDT(e.t)}</span><b>${e.c}${e.base?' <small class="muted">Übergabe</small>':''}</b><button class="x" data-del-entry="${e.t}">Löschen</button></li>`).join('')||'<li class="muted">Noch keine Meldung.</li>'}</ul>
-${p.changes.length?`<h2>Gesamtzahl geändert</h2><ul class="list">${p.changes.slice().reverse().map(x=>`<li><span>${fmtDT(x.t)}</span><b>${x.from} → ${x.to} (${x.to-x.from>0?'+':''}${x.to-x.from})</b></li>`).join('')}</ul>`:''}
-<h2>Pausen und Störungen</h2><ul class="list">${sh.breaks.map((b,i)=>`<li><span>${b.type==='pause'?'Pause':'Störung'}</span><b>${fmtT(b.start)}–${b.end?fmtT(b.end)+' · '+Math.round((b.end-b.start)/MIN)+' min':'offen'}</b>${b.end?'':`<input type="time" id="be_${i}" class="mini"><button class="x" data-end-break="${i}">Ende</button>`}<button class="x" data-del-break="${i}">Löschen</button></li>`).join('')||'<li class="muted">Keine.</li>'}</ul>
-<button class="danger" data-act="closeShip" data-confirm="1">Schiff „${esc(s.name)}“ abschließen</button></section>`+endShiftCard();
-  return h;}
+const targetCard=st=>`<section class="card"><h2>Zielzeit / Schichtende</h2><input type="time" id="z_time" value="${S.shift.target?fmtT(S.shift.target):''}"><p>${targetText(st)}</p></section>`;
+const chartCard=st=>`<section class="card"><h2>Stündlicher Schnitt</h2>${chart(st)}<p class="muted small">Autos/h je Stunde dieser Schicht, Pausen und Störungen herausgerechnet. Blass = laufende Stunde, gestrichelt = Schichtschnitt.</p></section>`;
+function shareCard(s,p,st,ss){const txt=shareText(s,p,st,ss);
+  return`<section class="card"><h2>Stand per SMS</h2><p class="share">${esc(txt)}</p><div class="btns"><a class="btn" href="sms:?body=${encodeURIComponent(txt)}">SMS öffnen</a><button data-act="copy">Kopieren</button></div></section>`;}
+function historyCard(s,p){const sh=S.shift;
+  const entries=sorted(p).reverse().map(e=>`<li><span>${fmtDT(e.t)}</span><b>${e.c}${e.base?' <small class="muted">Übergabe</small>':''}</b><button class="x" data-del-entry="${e.t}">Löschen</button></li>`).join('')||'<li class="muted">Noch keine Meldung.</li>';
+  const changes=p.changes.length?`<h2>Gesamtzahl geändert</h2><ul class="list">${p.changes.slice().reverse().map(x=>`<li><span>${fmtDT(x.t)}</span><b>${x.from} → ${x.to} (${x.to-x.from>0?'+':''}${x.to-x.from})</b></li>`).join('')}</ul>`:'';
+  const breaks=sh.breaks.map((b,i)=>`<li><span>${b.type==='pause'?'Pause':'Störung'}</span><b>${fmtT(b.start)}–${b.end?fmtT(b.end)+' · '+Math.round((b.end-b.start)/MIN)+' min':'offen'}</b>${b.end?'':`<input type="time" id="be_${i}" class="mini"><button class="x" data-end-break="${i}">Ende</button>`}<button class="x" data-del-break="${i}">Löschen</button></li>`).join('')||'<li class="muted">Keine.</li>';
+  return`<section class="card"><h2>Meldungen · ${MODES[p.mode]}</h2><ul class="list">${entries}</ul>${changes}<h2>Pausen und Störungen</h2><ul class="list">${breaks}</ul><button class="danger" data-act="closeShip" data-confirm="1">Schiff „${esc(s.name)}“ abschließen</button></section>`;}
 const endShiftCard=()=>`<section class="card"><button class="danger" style="margin-top:0" data-act="endShift" data-confirm="1">Schicht beenden</button><p class="muted small">Offene Schiffe bleiben erhalten und laufen in der nächsten Schicht weiter.</p></section>`;
-function targetText(st,p){
+function targetText(st){
   const sh=S.shift;if(!sh.target)return'<span class="muted">Uhrzeit wählen, z. B. euer Schichtende.</span>';
   if(st.remaining===0)return'<span class="good">Fertig.</span>';
   const avail=effMin(st.last.t,sh.target)-st.pending;
@@ -295,7 +298,7 @@ function handoverView(){const{s}=cur();if(!s)return receiveCard();const url=hand
   return`<section class="card"><h2>Übergabe · ${esc(s.name)}</h2><div class="qr" id="qr">${qrSvg(url)}</div>
 <p class="center"><b>${esc(partsLine(s))}</b><br><span class="muted small">Stand ${fmtDT(lastT(s))} Uhr – vorher aktuelle Zahl melden.</span></p>
 <label>Notiz für die nächste Schicht (optional)<input id="h_note" maxlength="120" value="${esc(s.note||'')}" placeholder="z. B. Deck 5 fertig"></label>
-<div class="btns"><a class="btn" id="h_sms" href="sms:?body=${encodeURIComponent(txt)}">Per SMS</a><button data-act="copyHandover">Link kopieren</button></div>
+<div class="btns"><a class="btn" id="h_sms" href="sms:?body=${encodeURIComponent(txt)}">Per SMS</a><button data-act="copyHandover">Link kopieren</button></div><p id="hmsg" class="msg"></p>
 <p class="muted small">Der Kollege scannt den Code in seiner App unter „Übergabe empfangen“. Die Daten stecken nur im Code und gehen an keinen Server.</p></section>`;}
 function receiveCard(){return`<section class="card"><h2>Übergabe empfangen</h2><button class="wide" data-go="scan">QR-Code scannen</button>
 <label style="margin-top:12px">Oder Link aus der SMS einfügen<input id="r_code" placeholder="https://…#u=…" autocomplete="off"></label><p id="rmsg" class="msg"></p><button class="primary" data-act="readCode">Prüfen</button></section>`;}
@@ -348,7 +351,7 @@ setFirst(){const{s,p}=cur();if(!v('f_first'))return err('Bitte eine Uhrzeit wäh
   const fe=sorted(p).find(e=>e.t>=S.shift.start&&!e.base);if(fe&&t>fe.t)return err('Liegt nach der ersten Meldung dieser Schicht ('+fmtT(fe.t)+').','fmsg');
   S.shift.first[key(s,p)]=t;dropDraft('f_');save();render();},
 copy(){const{s,p}=cur(),st=stats(s,p);copyText(shareText(s,p,st,shipStats(s,p,st)));},
-copyHandover(){const{s}=cur();if(s)copyText(handoverURL(s),'rmsg');},
+copyHandover(){const{s}=cur();if(s)copyText(handoverURL(s),'hmsg');},
 readCode(){const d=decodeHandover(v('r_code'));if(!d)return err('Kein gültiger Übergabe-Link.','rmsg');pending=d;dropDraft('r_');view='import';render();},
 acceptImport(){const d=pending;if(!d)return;const n=now();let s=ship(d.i);
   if(!s){s={id:d.i,name:String(d.n||'Schiff').slice(0,30),created:n,note:'',parts:[]};S.ships.push(s);}
