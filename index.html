@@ -67,23 +67,42 @@ button.on{background:var(--blue);color:#fff;border:0}button.on.warn{background:v
 .danger{background:transparent;border-color:var(--red);color:var(--red);width:100%;margin-top:8px}
 details{margin-top:8px;color:var(--mut)}summary{min-height:36px;padding-top:6px;cursor:pointer}
 .share{background:var(--field);border-radius:10px;padding:10px;font-size:15px;margin:0 0 4px;overflow-wrap:anywhere}
+button.wide{width:100%}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-bottom:12px}.seg button{min-height:52px;font-size:16px;flex-direction:column;line-height:1.15}.seg button small{font-weight:500;font-size:13px;opacity:.8}.seg .on{background:var(--hv);color:#fff;border-color:var(--hv)}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.hb .hbtn{margin-top:10px}
+.sub2{font-size:15px;opacity:.92;margin-top:4px}.sub2 b{font-size:17px}
+.qr{background:#fff;padding:10px;border-radius:12px;max-width:300px;margin:0 auto 10px}.qr svg{display:block;width:100%;height:auto}
+.center{text-align:center}
+video{display:block;width:100%;border-radius:12px;background:#000;aspect-ratio:3/4;object-fit:cover}
+input.mini{width:7.5em;margin:0;font-size:18px;min-height:44px;padding:6px 8px}
 footer{color:var(--mut);font-size:13px;text-align:center;padding:8px 4px}
 footer button{min-height:44px;font-size:14px;margin-top:6px}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<script>/* qrcode-generator 1.4.4, (c) Kazuhiko Arase, MIT-Lizenz */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+</script>
 <script>
 {
 const KEY='ladezaehler.v1', MIN=60000;
 const DKEY='umschlagtakt.draft';let draft={};try{draft=JSON.parse(sessionStorage.getItem(DKEY)||'{}')||{};}catch(e){draft={};}
 function saveDraft(){try{sessionStorage.setItem(DKEY,JSON.stringify(draft));}catch(e){}}
-function clearDraft(){draft={};saveDraft();}
-function dropDraft(pre){for(const k in draft)if(k.startsWith(pre))delete draft[k];saveDraft();}
+function dropDraft(pre){for(const k in draft)if(!pre||k.startsWith(pre))delete draft[k];saveDraft();}
 function restoreDraft(){for(const k in draft){const f=el(k);if(f&&!f.dataset.restored){f.value=draft[k];f.dataset.restored='1';}}}
-let S=load(), view='main', editTotal=false;
-function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r);}catch(e){}return{cur:null,archive:[]};}
+const fresh=()=>({v:2,ships:[],shift:null,archive:[]});
+function migrate(x){
+  if(!x||typeof x!=='object')return fresh();if(x.v===2)return x;
+  const n={v:2,ships:[],shift:null,archive:x.archive||[]};
+  if(x.cur&&x.cur.orders&&x.cur.orders.length){const c=x.cur,first={};
+    for(const o of c.orders){const m=o.mode||'laden';n.ships.push({id:o.id,name:o.name,created:c.start,note:'',parts:[{mode:m,total:o.total,entries:o.entries||[],changes:o.changes||[],added:o.ref||0}]});if(o.firstCar!=null)first[o.id+'.'+m]=o.firstCar;}
+    const a=c.orders.find(o=>o.id===c.active)||c.orders[0];
+    n.shift={start:c.start,plannedPause:c.plannedPause??30,breaks:c.breaks||[],target:c.target||null,first,active:{ship:a.id,mode:a.mode||'laden'}};}
+  return n;}
+function load(){try{const r=localStorage.getItem(KEY);if(r)return migrate(JSON.parse(r));}catch(e){}return fresh();}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+let S=load(),view='main',editTotal=false,pending=null,scanStop=null;
 const now=()=>Date.now();
 const uid=()=>Math.random().toString(36).slice(2,9);
 const pad=n=>String(n).padStart(2,'0');
@@ -92,6 +111,7 @@ const v=id=>(el(id)&&el(id).value)||'';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtT=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes());};
 const fmtDate=t=>{const d=new Date(t);return pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear();};
+const fmtDT=t=>{const d=new Date(t),n=new Date();return d.toDateString()===n.toDateString()?fmtT(t):pad(d.getDate())+'.'+pad(d.getMonth()+1)+'. '+fmtT(t);};
 const fmtDur=m=>{m=Math.max(0,Math.round(m));return Math.floor(m/60)+':'+pad(m%60)+' h';};
 const r0=x=>(x==null||!isFinite(x))?'–':String(Math.round(x));
 function parseHM(str,ref,mode){
@@ -101,204 +121,300 @@ function parseHM(str,ref,mode){
   if(mode==='future'&&t<ref-10*MIN)t+=1440*MIN;
   if(mode==='near'){if(t-ref>720*MIN)t-=1440*MIN;if(ref-t>720*MIN)t+=1440*MIN;}
   return t;}
-function err(m){const e=el('msg');if(e)e.textContent=m;}
+function err(m,id){const e=el(id||'msg');if(e)e.textContent=m;}
+
+/* ---- Modell ---- */
+const MODES={loeschen:'Löschen',laden:'Laden'};
+const verb=m=>m==='loeschen'?'gelöscht':'geladen';
+const cmpParts=(a,b)=>(a.mode==='loeschen'?0:1)-(b.mode==='loeschen'?0:1);
+const key=(s,p)=>s.id+'.'+p.mode;
+const ship=id=>S.ships.find(x=>x.id===id);
+const sorted=p=>p.entries.slice().sort((a,b)=>a.t-b.t);
+const lastC=p=>{const e=sorted(p);return e.length?e[e.length-1].c:0;};
+const lastT=s=>{let t=0;for(const p of s.parts)for(const e of p.entries)t=Math.max(t,e.t);return t||now();};
+const openPart=s=>s.parts.find(p=>lastC(p)<p.total)||s.parts[0];
+function cur(){const sh=S.shift;if(!sh)return{};const a=sh.active||{};const s=ship(a.ship)||S.ships[0];if(!s)return{};
+  const p=s.parts.find(x=>x.mode===a.mode)||openPart(s);sh.active={ship:s.id,mode:p.mode};return{s,p};}
+const refT=(s,p)=>S.shift.first[key(s,p)]??Math.max(S.shift.start,p.added||0);
 
 /* ---- Rechnen ---- */
-function overlap(a,b){let s=0;const n=now();for(const br of S.cur.breaks){const e=br.end??n;const lo=Math.max(a,br.start),hi=Math.min(b,e);if(hi>lo)s+=hi-lo;}return s;}
+function overlap(a,b){let s=0;const n=now();for(const br of S.shift.breaks){const e=br.end??n;const lo=Math.max(a,br.start),hi=Math.min(b,e);if(hi>lo)s+=hi-lo;}return s;}
 function effMin(a,b){return b<=a?0:(b-a-overlap(a,b))/MIN;}
-function breakSum(type){let s=0;const n=now();for(const b of S.cur.breaks)if(b.type===type)s+=(b.end??n)-b.start;return s/MIN;}
-const fc0=o=>o.firstCar??o.ref??S.cur.start;
-function points(o){return[{t:fc0(o),c:0},...o.entries.slice().sort((x,y)=>x.t-y.t)];}
-function countAt(p,t){if(t<=p[0].t)return 0;for(let i=1;i<p.length;i++){if(t<=p[i].t){const a=p[i-1],b=p[i],sp=effMin(a.t,b.t);if(sp<=0)return b.c;return a.c+(b.c-a.c)*effMin(a.t,t)/sp;}}return p[p.length-1].c;}
-function stats(o){
-  const c=S.cur,p=points(o),last=p[p.length-1],count=last.c,remaining=Math.max(0,o.total-count);
-  const loadMin=effMin(fc0(o),last.t);
-  const avg=(p.length>1&&loadMin>0)?count/loadMin*60:null;
-  const t0=Math.max(fc0(o),last.t-60*MIN),wm=effMin(t0,last.t);
-  const lh=(p.length>1&&wm>=10)?(count-countAt(p,t0))/wm*60:null;
-  const pending=Math.max(0,c.plannedPause-breakSum('pause'));
-  const eta=rate=>{if(remaining===0)return last.t;if(!rate||rate<=0)return null;const rest=Math.max(0,remaining/rate*60-effMin(last.t,now()));return now()+(rest+pending+futureMin())*MIN;};
+function breakSum(type){let s=0;const n=now();for(const b of S.shift.breaks)if(b.type===type)s+=(b.end??n)-b.start;return s/MIN;}
+function takenNow(type){let s=0;const n=now();for(const b of S.shift.breaks)if(b.type===type)s+=Math.max(0,Math.min(b.end??n,n)-b.start);return s/MIN;}
+function futureMin(){let s=0;const n=now();for(const b of S.shift.breaks)if(b.end!=null&&b.end>n)s+=b.end-Math.max(n,b.start);return s/MIN;}
+const activeBreak=()=>{const n=now();return S.shift.breaks.find(b=>b.start<=n&&(b.end==null||b.end>n));};
+function points(s,p){const ref=refT(s,p),E=sorted(p);let b=null;for(const e of E)if(e.t<ref||e.base)b=e;
+  const st=b?Math.max(ref,b.t):ref;return[{t:st,c:b?b.c:0},...E.filter(e=>e.t>st&&!e.base)];}
+function countAt(P,t){if(t<=P[0].t)return P[0].c;for(let i=1;i<P.length;i++){if(t<=P[i].t){const a=P[i-1],b=P[i],sp=effMin(a.t,b.t);if(sp<=0)return b.c;return a.c+(b.c-a.c)*effMin(a.t,t)/sp;}}return P[P.length-1].c;}
+function stats(s,p){
+  const P=points(s,p),last=P[P.length-1],count=last.c,shiftCount=count-P[0].c,remaining=Math.max(0,p.total-count);
+  const loadMin=effMin(P[0].t,last.t);
+  const avg=(P.length>1&&loadMin>0)?shiftCount/loadMin*60:null;
+  const t0=Math.max(P[0].t,last.t-60*MIN),wm=effMin(t0,last.t);
+  const lh=(P.length>1&&wm>=10)?(count-countAt(P,t0))/wm*60:null;
+  const pending=Math.max(0,S.shift.plannedPause-breakSum('pause'));
+  const rest=rate=>(!rate||rate<=0)?null:Math.max(0,remaining/rate*60-effMin(last.t,now()));
+  const eta=rate=>{if(remaining===0)return last.t;const r=rest(rate);return r==null?null:now()+(r+pending+futureMin())*MIN;};
   const bins=[];
-  if(p.length>1){const h=new Date(fc0(o));h.setMinutes(0,0,0);let hs=h.getTime();
-    while(hs<last.t){const he=hs+60*MIN,a=Math.max(hs,fc0(o)),b=Math.min(he,last.t),m=effMin(a,b),cars=countAt(p,b)-countAt(p,a);
+  if(P.length>1){const h=new Date(P[0].t);h.setMinutes(0,0,0);let hs=h.getTime();
+    while(hs<last.t){const he=hs+60*MIN,a=Math.max(hs,P[0].t),b=Math.min(he,last.t),m=effMin(a,b),cars=countAt(P,b)-countAt(P,a);
       bins.push({hs,cars,rate:m>=5?cars/m*60:null,partial:b<he});hs=he;}}
-  return{p,last,count,remaining,loadMin,avg,lh,pending,etaAvg:eta(avg),etaLh:eta(lh),bins};}
-const verb=o=>o.mode==='loeschen'?'gelöscht':'geladen';
-const curOrder=()=>S.cur.orders.find(o=>o.id===S.cur.active)||S.cur.orders[0];
-const activeBreak=()=>{const n=now();return S.cur.breaks.find(b=>b.start<=n&&(b.end==null||b.end>n));};
-function takenNow(type){let s=0;const n=now();for(const b of S.cur.breaks)if(b.type===type)s+=Math.max(0,Math.min(b.end??n,n)-b.start);return s/MIN;}
-function futureMin(){let s=0;const n=now();for(const b of S.cur.breaks)if(b.end!=null&&b.end>n)s+=b.end-Math.max(n,b.start);return s/MIN;}
+  return{P,last,count,shiftCount,remaining,loadMin,avg,lh,pending,rest,etaAvg:eta(avg),etaLh:eta(lh),bins};}
+function shipStats(s,p,st){if(s.parts.length<2)return null;
+  const o=s.parts.find(x=>x!==p),so=stats(s,o),remaining=st.remaining+so.remaining;if(remaining===0)return{remaining,eta:null};
+  const ra=st.remaining?st.rest(st.avg):0,rateO=so.avg||st.avg,ro=so.remaining?(rateO?so.remaining/rateO*60:null):0;
+  return{remaining,eta:(ra==null||ro==null)?null:now()+(ra+ro+st.pending+futureMin())*MIN};}
+
+/* ---- Übergabe ---- */
+function b64e(str){return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function b64d(x){x=x.replace(/-/g,'+').replace(/_/g,'/');while(x.length%4)x+='=';return decodeURIComponent(escape(atob(x)));}
+function handoverURL(s){const d={v:1,i:s.id,n:s.name,t:lastT(s),p:s.parts.map(p=>[p.mode==='loeschen'?'e':'l',p.total,lastC(p)])};if(s.note)d.o=s.note;
+  return location.origin+location.pathname+'#u='+b64e(JSON.stringify(d));}
+function decodeHandover(txt){try{const m=/[#&]u=([A-Za-z0-9_-]+)/.exec(txt||'');const d=JSON.parse(b64d(m?m[1]:String(txt).trim()));
+  if(d&&d.v===1&&typeof d.i==='string'&&Array.isArray(d.p)&&d.p.length&&d.p.every(x=>Array.isArray(x)&&(x[0]==='e'||x[0]==='l')&&x[1]>0&&x[2]>=0))return d;}catch(e){}return null;}
+function qrSvg(text){try{const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),m=4,sz=n+2*m;let d='';
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+m} ${r+m}h1v1h-1z`;
+  return`<svg viewBox="0 0 ${sz} ${sz}" shape-rendering="crispEdges" role="img" aria-label="QR-Code für die Übergabe"><rect width="${sz}" height="${sz}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;}
+  catch(e){return'<p class="bad">QR-Code konnte nicht erzeugt werden.</p>';}}
+function loadJsQR(){return new Promise(r=>{if(window.jsQR)return r();const x=document.createElement('script');x.src='jsqr.js';x.onload=()=>r();x.onerror=()=>r();document.head.appendChild(x);});}
+async function startScan(){
+  const vid=el('cam'),m=el('smsg');let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});}
+  catch(e){if(m)m.textContent='Kein Kamerazugriff. Bitte die Kamera erlauben oder den Link einfügen.';return;}
+  if(view!=='scan'){stream.getTracks().forEach(t=>t.stop());return;}
+  let stop=false;scanStop=()=>{stop=true;stream.getTracks().forEach(t=>t.stop());scanStop=null;};
+  vid.srcObject=stream;try{await vid.play();}catch(e){}
+  let det=null;if('BarcodeDetector' in window){try{det=new BarcodeDetector({formats:['qr_code']});}catch(e){}}
+  if(!det)await loadJsQR();
+  const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+  const loop=async()=>{if(stop)return;let txt=null;
+    try{if(vid.readyState>=2){
+      if(det){const r=await det.detect(vid);if(r.length)txt=r[0].rawValue;}
+      else if(window.jsQR&&vid.videoWidth){const k=Math.min(1,640/vid.videoWidth);cv.width=vid.videoWidth*k|0;cv.height=vid.videoHeight*k|0;cx.drawImage(vid,0,0,cv.width,cv.height);
+        const d=cx.getImageData(0,0,cv.width,cv.height),r=jsQR(d.data,d.width,d.height,{inversionAttempts:'dontInvert'});if(r)txt=r.data;}}}catch(e){}
+    if(txt){const d=decodeHandover(txt);if(d){if(scanStop)scanStop();pending=d;view='import';render();return;}if(m)m.textContent='Das ist kein Übergabe-Code.';}
+    setTimeout(loop,250);};
+  loop();}
 
 /* ---- Ansichten ---- */
 function render(){
+  if(view!=='scan'&&scanStop)scanStop();
   const a=el('app');let h=hdr();
   if(view==='archive')h+=archiveView();
-  else if(!S.cur)h+=setupView();
+  else if(view==='import')h+=importView();
+  else if(view==='receive')h+=receiveCard();
+  else if(view==='scan')h+=`<section class="card"><h2>QR-Code scannen</h2><video id="cam" playsinline muted></video><p id="smsg" class="muted small">Kamera auf den Code im Handy des Kollegen richten.</p></section>`;
+  else if(!S.shift)h+=setupView();
   else if(view==='settings')h+=settingsView();
-  else if(view==='addOrder')h+=addOrderView();
+  else if(view==='addShip')h+=addShipView();
+  else if(view==='handover')h+=handoverView();
   else h+=mainView();
-  a.innerHTML=h+footer();restoreDraft();}
+  a.innerHTML=h+footer();restoreDraft();
+  if(view==='scan')startScan();}
 function hdr(){
-  const sub=S.cur?fmtDate(S.cur.start)+' · Beginn '+fmtT(S.cur.start):'Keine laufende Schicht';
+  const sub=S.shift?fmtDate(S.shift.start)+' · Beginn '+fmtT(S.shift.start):'Keine laufende Schicht';
   let nav='';
   if(view!=='main')nav=`<button class="small" data-go="main">Zurück</button>`;
-  else{if(S.cur)nav+=`<button class="small" data-go="settings">Einstellen</button>`;nav+=`<button class="small" data-go="archive">Archiv</button>`;}
+  else{if(S.shift)nav+=`<button class="small" data-go="settings">Einstellen</button>`;nav+=`<button class="small" data-go="archive">Archiv</button>`;}
   return`<header><div><h1>Umschlagtakt</h1><div class="sub">${sub}</div></div><nav>${nav}</nav></header>`;}
-function setupView(){return`<section class="card"><h2>Neue Schicht</h2>
-<label>Arbeitsbeginn<input type="time" id="s_start"></label>
-<label>Auftrag / Schiff<input id="s_name" value="Schiff 1" maxlength="30"></label>
-<label>Gesamtzahl Autos<input type="number" inputmode="numeric" id="s_total" min="1"></label>
-<label>Art<select id="s_mode"><option value="laden">Laden (an Bord)</option><option value="loeschen">Löschen (von Bord)</option></select></label>
-<label>Erstes Auto (optional, später eintragbar)<input type="time" id="s_first"></label>
-<label>Geplante Pause (Minuten)<input type="number" inputmode="numeric" id="s_pause" value="30" min="0"></label>
-<p id="msg" class="msg"></p><button class="primary" data-act="startShift">Schicht starten</button></section>`;}
+function partsLine(s){return s.parts.map(p=>`${MODES[p.mode]} ${lastC(p)}/${p.total}`).join(' · ');}
+function shipFields(pre){const m=draft[pre+'_mode']||'loeschen';return`<label>Schiff<input id="${pre}_name" maxlength="30" placeholder="Name des Schiffs"></label>
+<label>Art<select id="${pre}_mode" data-rerender="1"><option value="loeschen"${m==='loeschen'?' selected':''}>Löschen (von Bord)</option><option value="laden"${m==='laden'?' selected':''}>Laden (an Bord)</option><option value="beides"${m==='beides'?' selected':''}>Löschen + Laden</option></select></label>
+${m!=='laden'?`<label>Autos zu löschen<input type="number" inputmode="numeric" id="${pre}_tl" min="1"></label>`:''}${m!=='loeschen'?`<label>Autos zu laden<input type="number" inputmode="numeric" id="${pre}_ta" min="1"></label>`:''}
+<label>Erstes Auto (optional, später eintragbar)<input type="time" id="${pre}_first"></label>`;}
+function readShip(pre,added){const m=v(pre+'_mode')||'loeschen',tl=parseInt(v(pre+'_tl'),10),ta=parseInt(v(pre+'_ta'),10),parts=[];
+  if(m!=='laden'){if(!(tl>0))return'Bitte die Zahl der zu löschenden Autos angeben.';parts.push({mode:'loeschen',total:tl,entries:[],changes:[],added});}
+  if(m!=='loeschen'){if(!(ta>0))return'Bitte die Zahl der zu ladenden Autos angeben.';parts.push({mode:'laden',total:ta,entries:[],changes:[],added});}
+  return{id:uid(),name:v(pre+'_name').trim()||('Schiff '+(S.ships.length+1)),created:now(),note:'',parts};}
+const receiveBtn=`<button class="wide" data-go="receive">Übergabe empfangen</button>`;
+function setupView(){
+  let h=`<section class="card"><h2>Neue Schicht</h2><label>Arbeitsbeginn<input type="time" id="s_start"></label><label>Geplante Pause (Minuten)<input type="number" inputmode="numeric" id="s_pause" value="30" min="0"></label>`;
+  if(S.ships.length)h+=`<h2>Offene Schiffe</h2><ul class="list">${S.ships.map(s=>`<li><b>${esc(s.name)}</b><span>${partsLine(s)}</span></li>`).join('')}</ul><p class="muted small">Es geht dort weiter, wo die letzte Schicht aufgehört hat. Weitere Schiffe legst du nach dem Start mit „+ Schiff“ an.</p>`;
+  else h+=`<h2>Schiff</h2>`+shipFields('s');
+  return h+`<p id="msg" class="msg"></p><button class="primary" data-act="startShift">Schicht starten</button></section><section class="card">${receiveBtn}</section>`;}
+function addShipView(){return`<section class="card"><h2>Weiteres Schiff</h2>${shipFields('n')}<p id="msg" class="msg"></p><button class="primary" data-act="addShip">Schiff anlegen</button></section><section class="card">${receiveBtn}</section>`;}
 function mainView(){
-  const c=S.cur,o=curOrder(),s=stats(o),br=activeBreak();let h='';
-  h+=`<div class="tabs">${c.orders.map(x=>`<button class="tab ${x.id===o.id?'on':''}" data-order="${x.id}">${esc(x.name)} · ${x.mode==='loeschen'?'Löschen':'Laden'}</button>`).join('')}<button class="tab" data-go="addOrder">+ Auftrag</button></div>`;
+  const sh=S.shift,{s,p}=cur();
+  let h=`<div class="tabs">${S.ships.map(x=>`<button class="tab ${s&&x.id===s.id?'on':''}" data-ship="${x.id}">${esc(x.name)}</button>`).join('')}<button class="tab" data-go="addShip">+ Schiff</button></div>`;
+  if(!s)return h+`<section class="card"><p class="muted">Kein offenes Schiff.</p><button class="primary" data-go="addShip">Schiff anlegen</button></section><section class="card">${receiveBtn}</section>${endShiftCard()}`;
+  const st=stats(s,p),br=activeBreak(),vb=verb(p.mode);
+  if(s.parts.length>1)h+=`<div class="seg">${s.parts.map(x=>`<button class="${x===p?'on':''}" data-part="${x.mode}">${MODES[x.mode]} <small>${lastC(x)}/${x.total}</small></button>`).join('')}</div>`;
   if(br)h+=`<div class="banner ${br.type}">${br.type==='pause'?'Pause':'Störung'} seit ${fmtT(br.start)}${br.end?' bis '+fmtT(br.end):''} · ${Math.round((now()-br.start)/MIN)} min</div>`;
-  const pct=Math.min(100,s.count/o.total*100);
-  h+=`<section class="hero"><div class="count"><span>${s.count}</span> / ${o.total}</div><div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div><div class="row"><span>${verb(o)} · offen <b>${s.remaining}</b></span><span>Stand ${fmtT(s.last.t)} Uhr</span></div><button class="hbtn" data-act="toggleTotal">${editTotal?'Gesamtzahl: abbrechen':'Gesamtzahl korrigieren'}</button></section>`;
-  if(editTotal)h+=`<section class="card"><h2>Gesamtzahl korrigieren</h2><div class="step"><button data-step="-1" aria-label="Eins weniger">−</button><input type="number" inputmode="numeric" id="t_total" value="${o.total}" min="1"><button data-step="1" aria-label="Eins mehr">+</button></div>
-<p class="muted small">Zum Beispiel wenn ein Auto stehen bleibt und nicht mitgeht. Alt: ${o.total}.</p><p id="tmsg" class="msg"></p><button class="primary" data-act="saveTotal">Übernehmen</button></section>`;
-  const etaTxt=s.remaining===0?'fertig':(s.etaAvg?fmtT(s.etaAvg)+' Uhr':'–');
-  let etaSub=[];if(s.remaining>0&&s.etaLh)etaSub.push('bei Tempo letzte Std.: '+fmtT(s.etaLh)+' Uhr');if(s.remaining>0&&s.pending>0)etaSub.push('inkl. '+Math.round(s.pending)+' min Pause');
-  h+=`<section class="grid"><div class="tile"><small>Schnitt gesamt</small><b>${r0(s.avg)}</b><small>Autos/h</small></div><div class="tile"><small>Letzte Stunde</small><b>${r0(s.lh)}</b><small>Autos/h</small></div><div class="tile wide"><small>Voraussichtliches Ende</small><b>${etaTxt}</b><small>${etaSub.join(' · ')}</small></div></section>`;
-  const n=now(),pTaken=takenNow('pause'),st=takenNow('stoerung');
-  let f=`Arbeitszeit bisher <b>${fmtDur((n-c.start)/MIN-pTaken)}</b> · Pause <b>${Math.round(pTaken)}/${c.plannedPause} min</b>${st>0?` · Störungen <b>${Math.round(st)} min</b>`:''}`;
-  if(s.etaAvg&&s.remaining>0){const work=(s.etaAvg-c.start)/MIN-Math.max(c.plannedPause,breakSum('pause'))-breakSum('stoerung');f+=` · bis Ende <b>${fmtDur(work)}</b>`;if(work>600)f+=`<br><span class="warnline">Achtung: über 10 h Arbeitszeit.</span>`;}
+  const pct=Math.min(100,st.count/p.total*100),ss=shipStats(s,p,st);
+  h+=`<section class="hero"><div class="count"><span>${st.count}</span> / ${p.total}</div><div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div><div class="row"><span>${vb} · offen <b>${st.remaining}</b></span><span>Stand ${fmtDT(st.last.t)} Uhr</span></div>`;
+  if(ss)h+=`<div class="row sub2"><span>Schiff gesamt offen <b>${ss.remaining}</b></span><span>${ss.remaining===0?'Schiff fertig':(ss.eta?'Ende Schiff ca. '+fmtT(ss.eta)+' Uhr':'')}</span></div>`;
+  h+=`<div class="hb"><button class="hbtn" data-act="toggleTotal">${editTotal?'Abbrechen':'Gesamtzahl'}</button><button class="hbtn" data-go="handover">Übergabe</button></div></section>`;
+  if(editTotal)h+=`<section class="card"><h2>Gesamtzahl ${MODES[p.mode]} korrigieren</h2><div class="step"><button data-step="-1" aria-label="Eins weniger">−</button><input type="number" inputmode="numeric" id="t_total" value="${p.total}" min="1"><button data-step="1" aria-label="Eins mehr">+</button></div>
+<p class="muted small">Zum Beispiel wenn ein Auto stehen bleibt. Bisher: ${p.total}.</p><p id="tmsg" class="msg"></p><button class="primary" data-act="saveTotal">Übernehmen</button></section>`;
+  const etaTxt=st.remaining===0?'fertig':(st.etaAvg?fmtT(st.etaAvg)+' Uhr':'–');
+  const etaSub=[];if(st.remaining>0&&st.etaLh)etaSub.push('bei Tempo letzte Std.: '+fmtT(st.etaLh)+' Uhr');if(st.remaining>0&&st.pending>0)etaSub.push('inkl. '+Math.round(st.pending)+' min Pause');
+  h+=`<section class="grid"><div class="tile"><small>Schnitt Schicht</small><b>${r0(st.avg)}</b><small>Autos/h</small></div><div class="tile"><small>Letzte Stunde</small><b>${r0(st.lh)}</b><small>Autos/h</small></div><div class="tile wide"><small>${MODES[p.mode]} voraussichtlich fertig</small><b>${etaTxt}</b><small>${etaSub.join(' · ')}</small></div></section>`;
+  const n=now(),pT=takenNow('pause'),sT=takenNow('stoerung');
+  let f=`Diese Schicht <b>${st.shiftCount}</b> ${vb} · Arbeitszeit <b>${fmtDur((n-sh.start)/MIN-pT)}</b> · Pause <b>${Math.round(pT)}/${sh.plannedPause} min</b>${sT>0?` · Störungen <b>${Math.round(sT)} min</b>`:''}`;
+  if(st.etaAvg&&st.remaining>0){const work=(st.etaAvg-sh.start)/MIN-Math.max(sh.plannedPause,breakSum('pause'))-breakSum('stoerung');if(work>600)f+=`<br><span class="warnline">Bis zum Ende über 10 h Arbeitszeit – Rest für die nächste Schicht einplanen.</span>`;}
   h+=`<p class="facts">${f}</p>`;
-  if(o.firstCar==null)h+=`<section class="card"><h2>Erstes Auto</h2><p class="muted small" style="margin-top:0">Noch nicht eingetragen – gerechnet wird ab ${o.ref?'Anlage des Auftrags':'Arbeitsbeginn'} (${fmtT(fc0(o))} Uhr).</p><div class="entry"><input type="time" id="f_first"><button class="primary" data-act="setFirst">Eintragen</button></div><p id="fmsg" class="msg"></p></section>`;
-  h+=`<section class="card"><h2>Aktuelle Zahl melden</h2><div class="entry"><input type="number" inputmode="numeric" id="e_count" placeholder="z. B. ${s.count+50}" min="0" enterkeyhint="done"><button class="primary" data-act="addEntry">Melden</button></div>
-<details><summary>Andere Uhrzeit (nachtragen)</summary><input type="time" id="e_time"></details><p id="msg" class="msg"></p>
-</section>`;
+  if(sh.first[key(s,p)]==null)h+=`<section class="card"><h2>Erstes Auto ${MODES[p.mode]} (diese Schicht)</h2><p class="muted small" style="margin-top:0">Noch nicht eingetragen – gerechnet ab ${fmtT(st.P[0].t)} Uhr.</p><div class="entry"><input type="time" id="f_first"><button class="primary" data-act="setFirst">Eintragen</button></div><p id="fmsg" class="msg"></p></section>`;
+  h+=`<section class="card"><h2>Aktuelle Zahl ${vb}</h2><div class="entry"><input type="number" inputmode="numeric" id="e_count" placeholder="z. B. ${st.count+50}" min="0" enterkeyhint="done"><button class="primary" data-act="addEntry">Melden</button></div>
+<details><summary>Andere Uhrzeit (nachtragen)</summary><input type="time" id="e_time"></details><p id="msg" class="msg"></p></section>`;
   h+=`<section class="card"><h2>Pause / Störung eintragen</h2><label>Art<select id="b_type"><option value="pause">Pause</option><option value="stoerung">Störung / Wartezeit</option></select></label>
 <div class="btns" style="margin-top:0"><label>Beginn<input type="time" id="b_start"></label><label>Ende<input type="time" id="b_end"></label></div>
-<p class="muted small" style="margin:0 0 10px">Ende leer lassen, wenn es noch läuft – dann später unten eintragen. Geht auch im Voraus, z. B. 10:00–10:30.</p>
-<p id="bmsg" class="msg"></p><button class="primary" data-act="addBreak">Eintragen</button></section>`;
-  h+=`<section class="card"><h2>Zielzeit</h2><input type="time" id="z_time" value="${c.target?fmtT(c.target):''}"><p>${targetText(s)}</p></section>`;
-  h+=`<section class="card"><h2>Stündlicher Schnitt</h2>${chart(s)}<p class="muted small">Autos/h je Stunde, Pausen und Störungen herausgerechnet. Blasser Balken = laufende Stunde, gestrichelt = Gesamtschnitt.</p></section>`;
-  const txt=shareText(o,s);
+<p class="muted small" style="margin:0 0 10px">Ende leer lassen, wenn es noch läuft. Geht auch im Voraus, z. B. 10:00–10:30.</p><p id="bmsg" class="msg"></p><button class="primary" data-act="addBreak">Eintragen</button></section>`;
+  h+=`<section class="card"><h2>Zielzeit / Schichtende</h2><input type="time" id="z_time" value="${sh.target?fmtT(sh.target):''}"><p>${targetText(st,p)}</p></section>`;
+  h+=`<section class="card"><h2>Stündlicher Schnitt</h2>${chart(st)}<p class="muted small">Autos/h je Stunde dieser Schicht, Pausen und Störungen herausgerechnet. Blass = laufende Stunde, gestrichelt = Schichtschnitt.</p></section>`;
+  const txt=shareText(s,p,st,ss);
   h+=`<section class="card"><h2>Stand per SMS</h2><p class="share">${esc(txt)}</p><div class="btns"><a class="btn" href="sms:?body=${encodeURIComponent(txt)}">SMS öffnen</a><button data-act="copy">Kopieren</button></div></section>`;
-  h+=`<section class="card"><h2>Meldungen · ${esc(o.name)}</h2><ul class="list">${o.entries.slice().reverse().map(e=>`<li><span>${fmtT(e.t)}</span><b>${e.c}</b><button class="x" data-del-entry="${e.t}">Löschen</button></li>`).join('')||'<li class="muted">Noch keine Meldung.</li>'}</ul>
-${(o.changes||[]).length?`<h2>Gesamtzahl geändert</h2><ul class="list">${o.changes.slice().reverse().map(x=>`<li><span>${fmtT(x.t)}</span><b>${x.from} → ${x.to} (${x.to-x.from>0?'+':''}${x.to-x.from})</b></li>`).join('')}</ul>`:''}
-<h2>Pausen und Störungen</h2><ul class="list">${c.breaks.map((b,i)=>`<li><span>${b.type==='pause'?'Pause':'Störung'}</span><b>${fmtT(b.start)}–${b.end?fmtT(b.end)+' · '+Math.round((b.end-b.start)/MIN)+' min':'offen'}</b>${b.end?'':`<input type="time" id="be_${i}" style="width:7.5em;margin:0;font-size:18px"><button class="x" data-end-break="${i}">Ende</button>`}<button class="x" data-del-break="${i}">Löschen</button></li>`).join('')||'<li class="muted">Keine.</li>'}</ul>
-<button class="danger" data-act="endShift" data-confirm="1">Schicht beenden und archivieren</button></section>`;
+  h+=`<section class="card"><h2>Meldungen · ${MODES[p.mode]}</h2><ul class="list">${sorted(p).reverse().map(e=>`<li><span>${fmtDT(e.t)}</span><b>${e.c}${e.base?' <small class="muted">Übergabe</small>':''}</b><button class="x" data-del-entry="${e.t}">Löschen</button></li>`).join('')||'<li class="muted">Noch keine Meldung.</li>'}</ul>
+${p.changes.length?`<h2>Gesamtzahl geändert</h2><ul class="list">${p.changes.slice().reverse().map(x=>`<li><span>${fmtDT(x.t)}</span><b>${x.from} → ${x.to} (${x.to-x.from>0?'+':''}${x.to-x.from})</b></li>`).join('')}</ul>`:''}
+<h2>Pausen und Störungen</h2><ul class="list">${sh.breaks.map((b,i)=>`<li><span>${b.type==='pause'?'Pause':'Störung'}</span><b>${fmtT(b.start)}–${b.end?fmtT(b.end)+' · '+Math.round((b.end-b.start)/MIN)+' min':'offen'}</b>${b.end?'':`<input type="time" id="be_${i}" class="mini"><button class="x" data-end-break="${i}">Ende</button>`}<button class="x" data-del-break="${i}">Löschen</button></li>`).join('')||'<li class="muted">Keine.</li>'}</ul>
+<button class="danger" data-act="closeShip" data-confirm="1">Schiff „${esc(s.name)}“ abschließen</button></section>`+endShiftCard();
   return h;}
-function targetText(s){
-  const c=S.cur;if(!c.target)return'<span class="muted">Uhrzeit wählen, bis wann ihr fertig sein wollt.</span>';
-  if(s.remaining===0)return'<span class="good">Fertig.</span>';
-  const avail=effMin(s.last.t,c.target)-s.pending;
-  if(avail<=0)return'<span class="bad">Bis '+fmtT(c.target)+' Uhr nicht mehr zu schaffen.</span>';
-  const need=s.remaining/avail*60,ok=s.avg&&s.avg>=need;
-  return`Für ${fmtT(c.target)} Uhr nötig: <b>${r0(need)} Autos/h</b> · aktuell ${r0(s.avg)}/h ${s.avg?(ok?'<span class="good">reicht</span>':'<span class="bad">reicht nicht</span>'):''}`;}
-function chart(s){
-  const b=s.bins;if(!b.length)return'<p class="muted">Noch keine Daten.</p>';
-  const bw=58,W=Math.max(300,b.length*bw),H=180,top=24,bot=38,ch=H-top-bot;
-  const max=Math.max(1,s.avg||0,...b.map(x=>x.rate||0));
+const endShiftCard=()=>`<section class="card"><button class="danger" style="margin-top:0" data-act="endShift" data-confirm="1">Schicht beenden</button><p class="muted small">Offene Schiffe bleiben erhalten und laufen in der nächsten Schicht weiter.</p></section>`;
+function targetText(st,p){
+  const sh=S.shift;if(!sh.target)return'<span class="muted">Uhrzeit wählen, z. B. euer Schichtende.</span>';
+  if(st.remaining===0)return'<span class="good">Fertig.</span>';
+  const avail=effMin(st.last.t,sh.target)-st.pending;
+  if(avail<=0)return`<span class="bad">Bis ${fmtT(sh.target)} Uhr nicht mehr zu schaffen.</span>`;
+  const need=st.remaining/avail*60,ok=st.avg&&st.avg>=need;
+  let t=`Für alle bis ${fmtT(sh.target)} Uhr nötig: <b>${r0(need)} Autos/h</b> · aktuell ${r0(st.avg)}/h ${st.avg?(ok?'<span class="good">reicht</span>':'<span class="bad">reicht nicht</span>'):''}`;
+  if(st.avg&&!ok){const can=Math.floor(st.avg*avail/60);t+=`<br>Bei aktuellem Tempo bis dahin noch ca. <b>${can}</b> – Rest ca. <b>${st.remaining-can}</b> für die nächste Schicht.`;}
+  return t;}
+function chart(st){
+  const b=st.bins;if(!b.length)return'<p class="muted">Noch keine Daten in dieser Schicht.</p>';
+  const bw=58,W=Math.max(300,b.length*bw),H=180,top=24,bot=38,ch=H-top-bot,max=Math.max(1,st.avg||0,...b.map(x=>x.rate||0)),step=W/b.length;
   let g=`<svg viewBox="0 0 ${W} ${H}" class="chart" style="width:${b.length>6?W+'px':'100%'};height:auto" role="img" aria-label="Stündlicher Schnitt">`;
-  const step=W/b.length;
   b.forEach((x,i)=>{const w=step*.66,cx=i*step+step/2,hg=x.rate?x.rate/max*ch:0,y=top+ch-hg,hh=new Date(x.hs).getHours();
-    g+=`<rect x="${cx-w/2}" y="${y}" width="${w}" height="${Math.max(hg,0)}" rx="5" class="${x.partial?'part':''}"/>`;
-    g+=`<text x="${cx}" y="${y-7}" class="v">${x.rate?Math.round(x.rate):'–'}</text>`;
-    g+=`<text x="${cx}" y="${H-20}" class="l">${pad(hh)}–${pad((hh+1)%24)}</text><text x="${cx}" y="${H-4}" class="l2">${Math.round(x.cars)} Autos</text>`;});
-  if(s.avg){const y=top+ch-s.avg/max*ch;g+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}"/>`;}
+    g+=`<rect x="${cx-w/2}" y="${y}" width="${w}" height="${hg}" rx="5" class="${x.partial?'part':''}"/><text x="${cx}" y="${y-7}" class="v">${x.rate?Math.round(x.rate):'–'}</text><text x="${cx}" y="${H-20}" class="l">${pad(hh)}–${pad((hh+1)%24)}</text><text x="${cx}" y="${H-4}" class="l2">${Math.round(x.cars)} Autos</text>`;});
+  if(st.avg){const y=top+ch-st.avg/max*ch;g+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}"/>`;}
   return`<div class="chartwrap">${g}</svg></div>`;}
-function shareText(o,s){
-  let t=`Stand ${fmtT(s.last.t)}${S.cur.orders.length>1?' ('+o.name+')':''}: ${s.count}/${o.total} ${verb(o)}, offen ${s.remaining}. Schnitt ${r0(s.avg)}/h, letzte Std. ${r0(s.lh)}/h.`;
-  if(s.remaining===0)t+=' Fertig.';else if(s.etaAvg)t+=` Ende ca. ${fmtT(s.etaAvg)} Uhr.`;return t;}
-function settingsView(){const c=S.cur,o=curOrder();return`<section class="card"><h2>Schicht</h2>
-<label>Arbeitsbeginn<input type="time" id="c_start" value="${fmtT(c.start)}"></label>
-<label>Geplante Pause (Minuten)<input type="number" inputmode="numeric" id="c_pause" value="${c.plannedPause}" min="0"></label>
-<h2>Auftrag</h2><label>Name<input id="c_name" value="${esc(o.name)}" maxlength="30"></label>
-<label>Art<select id="c_mode"><option value="laden"${o.mode!=='loeschen'?' selected':''}>Laden (an Bord)</option><option value="loeschen"${o.mode==='loeschen'?' selected':''}>Löschen (von Bord)</option></select></label>
-<label>Gesamtzahl Autos<input type="number" inputmode="numeric" id="c_total" value="${o.total}" min="1"></label>
-<label>Erstes Auto (leer = ab ${o.ref?'Anlage des Auftrags':'Arbeitsbeginn'})<input type="time" id="c_first" value="${o.firstCar!=null?fmtT(o.firstCar):''}"></label>
-<p id="msg" class="msg"></p><button class="primary" data-act="saveSettings">Speichern</button>
-${c.orders.length>1?'<button class="danger" data-act="delOrder" data-confirm="1">Diesen Auftrag löschen</button>':''}</section>`;}
-function addOrderView(){return`<section class="card"><h2>Weiterer Auftrag</h2>
-<label>Name<input id="a_name" value="Schiff ${S.cur.orders.length+1}" maxlength="30"></label>
-<label>Art<select id="a_mode"><option value="laden">Laden (an Bord)</option><option value="loeschen">Löschen (von Bord)</option></select></label>
-<label>Gesamtzahl Autos<input type="number" inputmode="numeric" id="a_total" min="1"></label>
-<label>Erstes Auto (optional, später eintragbar)<input type="time" id="a_first"></label>
-<p id="msg" class="msg"></p><button class="primary" data-act="addOrder">Auftrag anlegen</button></section>`;}
+function shareText(s,p,st,ss){
+  let t=`${s.name} ${MODES[p.mode]}, Stand ${fmtT(st.last.t)}: ${st.count}/${p.total} ${verb(p.mode)}, offen ${st.remaining}. Schnitt ${r0(st.avg)}/h, letzte Std. ${r0(st.lh)}/h.`;
+  if(st.remaining===0)t+=' Fertig.';else if(st.etaAvg)t+=` Ende ca. ${fmtT(st.etaAvg)} Uhr.`;
+  if(ss&&ss.remaining>0)t+=` Schiff gesamt offen ${ss.remaining}${ss.eta?', Ende ca. '+fmtT(ss.eta)+' Uhr':''}.`;return t;}
+function handoverView(){const{s}=cur();if(!s)return receiveCard();const url=handoverURL(s),txt='Übergabe '+s.name+': '+url;
+  return`<section class="card"><h2>Übergabe · ${esc(s.name)}</h2><div class="qr" id="qr">${qrSvg(url)}</div>
+<p class="center"><b>${esc(partsLine(s))}</b><br><span class="muted small">Stand ${fmtDT(lastT(s))} Uhr – vorher aktuelle Zahl melden.</span></p>
+<label>Notiz für die nächste Schicht (optional)<input id="h_note" maxlength="120" value="${esc(s.note||'')}" placeholder="z. B. Deck 5 fertig"></label>
+<div class="btns"><a class="btn" id="h_sms" href="sms:?body=${encodeURIComponent(txt)}">Per SMS</a><button data-act="copyHandover">Link kopieren</button></div>
+<p class="muted small">Der Kollege scannt den Code in seiner App unter „Übergabe empfangen“. Die Daten stecken nur im Code und gehen an keinen Server.</p></section>`;}
+function receiveCard(){return`<section class="card"><h2>Übergabe empfangen</h2><button class="wide" data-go="scan">QR-Code scannen</button>
+<label style="margin-top:12px">Oder Link aus der SMS einfügen<input id="r_code" placeholder="https://…#u=…" autocomplete="off"></label><p id="rmsg" class="msg"></p><button class="primary" data-act="readCode">Prüfen</button></section>`;}
+function importView(){const d=pending;if(!d)return receiveCard();const ex=ship(d.i);
+  return`<section class="card"><h2>Übergabe empfangen</h2><p style="margin-top:0"><b>${esc(d.n)}</b>${ex?' <span class="muted small">– schon vorhanden, wird aktualisiert</span>':''}</p>
+<ul class="list">${d.p.map(x=>`<li><span>${x[0]==='e'?'Löschen':'Laden'}</span><b>${+x[2]} / ${+x[1]}</b><span>offen ${Math.max(0,x[1]-x[2])}</span></li>`).join('')}</ul>
+<p class="muted small">Stand ${fmtDate(+d.t)} ${fmtT(+d.t)} Uhr</p>${d.o?`<p class="share">${esc(d.o)}</p>`:''}<button class="primary" data-act="acceptImport">Übernehmen</button></section>`;}
+function settingsView(){const sh=S.shift,{s,p}=cur();
+  let h=`<section class="card"><h2>Schicht</h2><label>Arbeitsbeginn<input type="time" id="c_start" value="${fmtT(sh.start)}"></label><label>Geplante Pause (Minuten)<input type="number" inputmode="numeric" id="c_pause" value="${sh.plannedPause}" min="0"></label>`;
+  if(s){const f=sh.first[key(s,p)],other=p.mode==='laden'?'loeschen':'laden';
+    h+=`<h2>Schiff</h2><label>Name<input id="c_name" value="${esc(s.name)}" maxlength="30"></label>${s.parts.map(x=>`<label>Autos zu ${x.mode==='loeschen'?'löschen':'laden'}<input type="number" inputmode="numeric" id="c_t_${x.mode}" value="${x.total}" min="1"></label>`).join('')}
+${s.parts.length===1?`<label>${MODES[other]} ergänzen – Anzahl Autos (optional)<input type="number" inputmode="numeric" id="c_add" min="1"></label>`:''}
+<label>Erstes Auto ${MODES[p.mode]} in dieser Schicht (leer = ab ${fmtT(Math.max(sh.start,p.added||0))})<input type="time" id="c_first" value="${f!=null?fmtT(f):''}"></label>`;}
+  h+=`<p id="msg" class="msg"></p><button class="primary" data-act="saveSettings">Speichern</button>`;
+  if(s)h+=`<button class="danger" data-act="delShip" data-confirm="1">Schiff „${esc(s.name)}“ löschen</button>`;
+  return h+'</section>';}
 function archiveView(){
-  const A=S.archive;if(!A.length)return'<section class="card"><h2>Archiv</h2><p class="muted">Noch keine abgeschlossene Schicht.</p></section>';
-  let cars=0,mins=0;A.forEach(r=>r.orders.forEach(o=>{cars+=o.count;mins+=o.loadMin||0;}));
-  let h=`<section class="card"><h2>Archiv · ${A.length} Schichten</h2><p>Schnitt über alle: <b>${mins>0?r0(cars/mins*60):'–'} Autos/h</b> · ${cars} Autos</p></section>`;
-  h+=A.map((r,i)=>`<section class="card"><h2>${fmtDate(r.start)} · ${fmtT(r.start)}–${fmtT(r.end)}</h2><ul class="list">${r.orders.map(o=>`<li><b>${esc(o.name)}</b><span>${o.count}/${o.total}</span><span>${r0(o.avg)}/h</span></li>`).join('')}</ul><p class="muted small">Pause ${Math.round(r.pause)} min${r.stoer>0?' · Störungen '+Math.round(r.stoer)+' min':''}</p><button class="x" data-del-arch="${i}">Eintrag löschen</button></section>`).join('');
+  const A=S.archive;if(!A.length)return'<section class="card"><h2>Archiv</h2><p class="muted">Noch nichts abgeschlossen.</p></section>';
+  let cars=0,mins=0,n=0;A.forEach(r=>{if(r.orders){n++;r.orders.forEach(o=>{cars+=o.count;mins+=o.loadMin||0;});}});
+  let h=`<section class="card"><h2>Archiv · ${n} Schichten</h2><p>Schnitt über alle: <b>${mins>0?r0(cars/mins*60):'–'} Autos/h</b> · ${cars} Autos</p></section>`;
+  h+=A.map((r,i)=>r.ship?`<section class="card"><h2>Schiff abgeschlossen · ${fmtDate(r.end)}</h2><p style="margin:0"><b>${esc(r.name)}</b> · ${r.parts.map(x=>`${MODES[x.mode]} ${x.count}/${x.total}`).join(' · ')}</p><button class="x" data-del-arch="${i}">Eintrag löschen</button></section>`
+    :`<section class="card"><h2>${fmtDate(r.start)} · ${fmtT(r.start)}–${fmtT(r.end)}</h2><ul class="list">${r.orders.map(o=>`<li><b>${esc(o.name)}</b><span>${o.count}${o.total?'/'+o.total:''}</span><span>${r0(o.avg)}/h</span></li>`).join('')||'<li class="muted">Keine Meldungen.</li>'}</ul><p class="muted small">Pause ${Math.round(r.pause)} min${r.stoer>0?' · Störungen '+Math.round(r.stoer)+' min':''}</p><button class="x" data-del-arch="${i}">Eintrag löschen</button></section>`).join('');
   return h;}
 function footer(){return`<footer>Alle Daten bleiben nur auf diesem Gerät. Die App sendet nichts ins Internet, kein Konto, kein Tracking.<br><button class="x" data-act="wipe" data-confirm="1">Alle Daten löschen</button></footer>`;}
 
 /* ---- Aktionen ---- */
+function flash(m,id){const e=el(id||'msg');if(e){e.style.color='var(--ok)';e.textContent=m;setTimeout(()=>{e.textContent='';e.style.color='';},2500);}}
+function copyText(t,id){try{navigator.clipboard.writeText(t).then(()=>flash('Kopiert',id),()=>err('Kopieren nicht möglich.',id));}catch(e){err('Kopieren nicht möglich.',id);}}
+function setActiveShip(s,mode){S.shift.active={ship:s.id,mode:mode||openPart(s).mode};}
 const A={
-startShift(){const n=now(),st=parseHM(v('s_start'),n,'past'),fc=v('s_first')?parseHM(v('s_first'),n,'past'):null,tot=parseInt(v('s_total'),10),p=parseInt(v('s_pause'),10);
-  if(st==null||!(tot>0))return err('Bitte Arbeitsbeginn und Gesamtzahl ausfüllen.');
-  if(fc!=null&&fc<st)return err('Erstes Auto liegt vor dem Arbeitsbeginn.');
-  const o={id:uid(),name:v('s_name').trim()||'Schiff 1',mode:v('s_mode')||'laden',total:tot,firstCar:fc,entries:[]};clearDraft();
-  S.cur={start:st,plannedPause:isNaN(p)?30:Math.max(0,p),breaks:[],orders:[o],active:o.id,target:null};save();render();},
-addEntry(){const o=curOrder(),c=parseInt(v('e_count'),10);if(isNaN(c)||c<0)return err('Bitte eine Zahl eingeben.');
-  const ts=v('e_time'),t=ts?parseHM(ts,now(),'past'):now();
-  if(t<fc0(o))return err(o.firstCar==null?'Uhrzeit liegt vor dem Arbeitsbeginn.':'Uhrzeit liegt vor dem ersten Auto.');
-  const p=points(o),prev=p.filter(x=>x.t<=t).pop(),next=p.find(x=>x.t>t);
+startShift(){const n=now(),st=parseHM(v('s_start'),n,'past'),pp=parseInt(v('s_pause'),10);if(st==null)return err('Bitte den Arbeitsbeginn eintragen.');
+  let s=null,fc=null;
+  if(!S.ships.length){s=readShip('s',0);if(typeof s==='string')return err(s);if(v('s_first')){fc=parseHM(v('s_first'),n,'past');if(fc<st)return err('Erstes Auto liegt vor dem Arbeitsbeginn.');}}
+  S.shift={start:st,plannedPause:isNaN(pp)?30:Math.max(0,pp),breaks:[],target:null,first:{},active:null};
+  if(s){S.ships.push(s);setActiveShip(s);if(fc!=null)S.shift.first[key(s,s.parts[0])]=fc;}else setActiveShip(S.ships[0]);
+  dropDraft();editTotal=false;save();render();},
+addShip(){const s=readShip('n',now());if(typeof s==='string')return err(s);
+  let fc=null;if(v('n_first')){fc=parseHM(v('n_first'),now(),'past');if(fc<S.shift.start)return err('Erstes Auto liegt vor dem Arbeitsbeginn.');}
+  S.ships.push(s);setActiveShip(s);if(fc!=null)S.shift.first[key(s,s.parts[0])]=fc;dropDraft('n_');view='main';save();render();},
+addEntry(){const{s,p}=cur(),c=parseInt(v('e_count'),10);if(isNaN(c)||c<0)return err('Bitte eine Zahl eingeben.');
+  const ts=v('e_time'),t=ts?parseHM(ts,now(),'past'):now(),P=points(s,p);
+  if(t<=P[0].t)return err(`Uhrzeit liegt vor dem Start dieser Schicht bzw. dem ersten Auto (${fmtT(P[0].t)}).`);
+  const E=sorted(p),prev=E.filter(x=>x.t<=t).pop(),next=E.find(x=>x.t>t);
   if(prev&&c<prev.c)return err(`Kleiner als die Meldung davor (${prev.c}). Vertippt? Dann unten die falsche Meldung löschen.`);
   if(next&&c>next.c)return err(`Größer als die spätere Meldung (${next.c}).`);
-  if(c>o.total*2)return err('Deutlich über der Gesamtzahl – vertippt?');
-  o.entries.push({t,c});o.entries.sort((a,b)=>a.t-b.t);save();render();},
-copy(){const o=curOrder(),t=shareText(o,stats(o));const done=()=>err('');
-  try{navigator.clipboard.writeText(t).then(()=>flash('Kopiert'),()=>flash('Kopieren nicht möglich – Text oben markieren.'));}catch(e){flash('Kopieren nicht möglich – Text oben markieren.');}},
-saveSettings(){const c=S.cur,o=curOrder(),st=parseHM(v('c_start'),c.start,'near'),fc=v('c_first')?parseHM(v('c_first'),fc0(o),'near'):null,tot=parseInt(v('c_total'),10),p=parseInt(v('c_pause'),10);
-  if(st==null||!(tot>0)||isNaN(p))return err('Bitte Arbeitsbeginn, Gesamtzahl und Pause ausfüllen.');
-  if(fc!=null&&o.entries.length&&fc>o.entries[0].t)return err('Erstes Auto liegt nach der ersten Meldung.');
-  c.start=st;c.plannedPause=Math.max(0,p);o.name=v('c_name').trim()||o.name;o.mode=v('c_mode')||'laden';if(tot!==o.total)(o.changes=o.changes||[]).push({t:now(),from:o.total,to:tot});o.total=tot;o.firstCar=fc;dropDraft('c_');save();view='main';render();},
-addOrder(){const tot=parseInt(v('a_total'),10),fc=v('a_first')?parseHM(v('a_first'),now(),'past'):null;if(!(tot>0))return err('Bitte die Gesamtzahl angeben.');
-  const o={id:uid(),name:v('a_name').trim()||'Auftrag',mode:v('a_mode')||'laden',total:tot,firstCar:fc,ref:now(),entries:[]};clearDraft();S.cur.orders.push(o);S.cur.active=o.id;save();view='main';render();},
-delOrder(){const c=S.cur;c.orders=c.orders.filter(o=>o.id!==c.active);c.active=c.orders[0].id;save();view='main';render();},
-endShift(){const c=S.cur;let end=c.start;
-  const orders=c.orders.map(o=>{const s=stats(o);end=Math.max(end,s.last.t);return{name:o.name,total:o.total,count:s.count,avg:s.avg,loadMin:s.loadMin};});
-  S.archive.unshift({start:c.start,end,pause:breakSum('pause'),stoer:breakSum('stoerung'),orders});S.archive=S.archive.slice(0,200);S.cur=null;view='main';save();render();},
-addBreak(){const e=m=>{const x=el('bmsg');if(x)x.textContent=m;};const c=S.cur,n=now(),type=v('b_type')||'pause';
+  if(c>p.total*2)return err('Deutlich über der Gesamtzahl – vertippt?');
+  p.entries.push({t,c});save();render();},
+setFirst(){const{s,p}=cur();if(!v('f_first'))return err('Bitte eine Uhrzeit wählen.','fmsg');
+  const t=parseHM(v('f_first'),S.shift.start,'near');if(t<S.shift.start)return err('Liegt vor dem Arbeitsbeginn.','fmsg');
+  const fe=sorted(p).find(e=>e.t>=S.shift.start&&!e.base);if(fe&&t>fe.t)return err('Liegt nach der ersten Meldung dieser Schicht ('+fmtT(fe.t)+').','fmsg');
+  S.shift.first[key(s,p)]=t;dropDraft('f_');save();render();},
+copy(){const{s,p}=cur(),st=stats(s,p);copyText(shareText(s,p,st,shipStats(s,p,st)));},
+copyHandover(){const{s}=cur();if(s)copyText(handoverURL(s),'rmsg');},
+readCode(){const d=decodeHandover(v('r_code'));if(!d)return err('Kein gültiger Übergabe-Link.','rmsg');pending=d;dropDraft('r_');view='import';render();},
+acceptImport(){const d=pending;if(!d)return;const n=now();let s=ship(d.i);
+  if(!s){s={id:d.i,name:String(d.n||'Schiff').slice(0,30),created:n,note:'',parts:[]};S.ships.push(s);}
+  s.note=d.o?String(d.o).slice(0,120):'';
+  for(const x of d.p){const mode=x[0]==='e'?'loeschen':'laden',tot=Math.round(+x[1]),c=Math.round(+x[2]);let p=s.parts.find(q=>q.mode===mode);
+    if(!p){p={mode,total:tot,entries:[],changes:[],added:0};s.parts.push(p);}
+    if(tot!==p.total){p.changes.push({t:n,from:p.total,to:tot});p.total=tot;}
+    if(!p.entries.length||c>lastC(p))p.entries.push({t:Math.min(+d.t||n,n),c,base:true});}
+  s.parts.sort(cmpParts);if(S.shift)setActiveShip(s);pending=null;view='main';save();render();},
+saveTotal(){const{p}=cur(),t=parseInt(v('t_total'),10);
+  if(!(t>0))return err('Bitte eine gültige Zahl eingeben.','tmsg');if(t<lastC(p))return err(`Kleiner als bereits ${verb(p.mode)} (${lastC(p)}).`,'tmsg');
+  if(t!==p.total){p.changes.push({t:now(),from:p.total,to:t});p.total=t;}editTotal=false;dropDraft('t_');save();render();},
+toggleTotal(){editTotal=!editTotal;if(!editTotal)dropDraft('t_');render();},
+saveSettings(){const sh=S.shift,{s,p}=cur(),st=parseHM(v('c_start'),sh.start,'near'),pp=parseInt(v('c_pause'),10);
+  if(st==null||isNaN(pp))return err('Bitte Arbeitsbeginn und Pause ausfüllen.');
+  if(s){const tot={};for(const x of s.parts){const t=parseInt(v('c_t_'+x.mode),10);if(!(t>0))return err('Bitte gültige Gesamtzahlen eintragen.');if(t<lastC(x))return err(`Gesamtzahl ${MODES[x.mode]} kleiner als bereits ${verb(x.mode)} (${lastC(x)}).`);tot[x.mode]=t;}
+    let f=null;if(v('c_first')){f=parseHM(v('c_first'),st,'near');if(f<st)return err('Erstes Auto liegt vor dem Arbeitsbeginn.');
+      const fe=sorted(p).find(e=>e.t>=st&&!e.base);if(fe&&f>fe.t)return err('Erstes Auto liegt nach der ersten Meldung dieser Schicht.');}
+    const add=parseInt(v('c_add'),10);
+    s.name=v('c_name').trim()||s.name;for(const x of s.parts)if(tot[x.mode]!==x.total){x.changes.push({t:now(),from:x.total,to:tot[x.mode]});x.total=tot[x.mode];}
+    if(f!=null)sh.first[key(s,p)]=f;else delete sh.first[key(s,p)];
+    if(add>0&&s.parts.length===1){s.parts.push({mode:p.mode==='laden'?'loeschen':'laden',total:add,entries:[],changes:[],added:now()});s.parts.sort(cmpParts);}}
+  sh.start=st;sh.plannedPause=Math.max(0,pp);dropDraft('c_');view='main';save();render();},
+delShip(){const{s}=cur();S.ships=S.ships.filter(x=>x!==s);if(S.ships[0])setActiveShip(S.ships[0]);else S.shift.active=null;dropDraft('c_');view='main';save();render();},
+closeShip(){const{s}=cur();S.archive.unshift({ship:true,name:s.name,end:now(),parts:s.parts.map(p=>({mode:p.mode,total:p.total,count:lastC(p)}))});
+  S.ships=S.ships.filter(x=>x!==s);if(S.ships[0])setActiveShip(S.ships[0]);else S.shift.active=null;save();render();},
+addBreak(){const e=m=>err(m,'bmsg'),c=S.shift,n=now(),type=v('b_type')||'pause';
   const st=parseHM(v('b_start'),n,'near');if(st==null)return e('Bitte den Beginn eintragen.');
   let en=null;if(v('b_end')){en=parseHM(v('b_end'),st,'near');if(en<=st)en+=1440*MIN;if(en-st>720*MIN)return e('Ende passt nicht zum Beginn.');}
   if(en==null&&st>n)return e('Für eine Pause im Voraus bitte auch das Ende eintragen.');
-  const clash=c.breaks.some(b=>{const be=b.end??Math.max(n,b.start+MIN),ne=en??Math.max(n,st+MIN);return st<be&&ne>b.start;});
-  if(clash)return e('Überschneidet sich mit einer eingetragenen Pause/Störung.');
+  if(c.breaks.some(b=>{const be=b.end??Math.max(n,b.start+MIN),ne=en??Math.max(n,st+MIN);return st<be&&ne>b.start;}))return e('Überschneidet sich mit einer eingetragenen Pause/Störung.');
   c.breaks.push({type,start:st,end:en});c.breaks.sort((a,b)=>a.start-b.start);dropDraft('b_');save();render();},
-toggleTotal(){editTotal=!editTotal;if(!editTotal)dropDraft('t_');render();},
-saveTotal(){const o=curOrder(),t=parseInt(v('t_total'),10),x=el('tmsg');
-  if(!(t>0)){if(x)x.textContent='Bitte eine gültige Zahl eingeben.';return;}
-  const s=stats(o);if(t<s.count){if(x)x.textContent=`Kleiner als bereits ${verb(o)} (${s.count}).`;return;}
-  if(t!==o.total){(o.changes=o.changes||[]).push({t:now(),from:o.total,to:t});o.total=t;}
-  editTotal=false;dropDraft('t_');save();render();},
-setFirst(){const o=curOrder(),x=el('fmsg'),e=m=>{if(x)x.textContent=m;};if(!v('f_first'))return e('Bitte eine Uhrzeit wählen.');
-  const t=parseHM(v('f_first'),fc0(o),'near');if(t<S.cur.start)return e('Liegt vor dem Arbeitsbeginn.');
-  if(o.entries.length&&t>o.entries[0].t)return e('Liegt nach der ersten Meldung ('+fmtT(o.entries[0].t)+').');
-  o.firstCar=t;delete draft.f_first;save();render();},
-wipe(){S={cur:null,archive:[]};try{localStorage.removeItem(KEY);}catch(e){}view='main';render();}
+endShift(){const sh=S.shift;let end=sh.start;const orders=[];
+  for(const s of S.ships)for(const p of s.parts){const st=stats(s,p);if(st.P.length>1){end=Math.max(end,st.last.t);orders.push({name:s.name+' · '+MODES[p.mode],total:p.total,count:st.shiftCount,avg:st.avg,loadMin:st.loadMin});}}
+  S.archive.unshift({start:sh.start,end:Math.max(end,Math.min(now(),sh.start+720*MIN)),pause:breakSum('pause'),stoer:breakSum('stoerung'),orders});
+  S.archive=S.archive.slice(0,300);S.shift=null;editTotal=false;view='main';save();render();},
+wipe(){S=fresh();try{localStorage.removeItem(KEY);}catch(e){}dropDraft();view='main';render();}
 };
-function flash(m){const e=el('msg');if(e){e.style.color='var(--ok)';e.textContent=m;setTimeout(()=>{e.textContent='';e.style.color='';},2500);}}
-function endBreak(i){const b=S.cur.breaks[i],x=el('be_'+i);if(!b||!x||!x.value)return;let en=parseHM(x.value,b.start,'near');if(en<=b.start)en+=1440*MIN;b.end=en;save();render();}
-function toggleBreak(type){const br=activeBreak(),n=now();if(br){br.end=n;if(br.type===type){save();render();return;}}S.cur.breaks.push({type,start:n,end:null});save();render();}
+function endBreak(i){const b=S.shift.breaks[i],x=el('be_'+i);if(!b||!x||!x.value)return;let en=parseHM(x.value,b.start,'near');if(en<=b.start)en+=1440*MIN;b.end=en;save();render();}
 function arm(btn,fn){if(btn.dataset.armed){fn();return;}btn.dataset.armed='1';const old=btn.textContent;btn.textContent='Sicher? Nochmal tippen';btn.classList.add('armed');
   setTimeout(()=>{if(btn.isConnected){delete btn.dataset.armed;btn.textContent=old;btn.classList.remove('armed');}},3000);}
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
-  if(d.go){if(view==='settings')dropDraft('c_');view=d.go;render();window.scrollTo(0,0);return;}
-  if(d.order){S.cur.active=d.order;save();render();return;}
+  if(d.go){if(view==='settings')dropDraft('c_');if(d.go==='main')pending=null;view=d.go;render();window.scrollTo(0,0);return;}
+  if(d.ship){const s=ship(d.ship);if(s){setActiveShip(s);editTotal=false;save();render();}return;}
+  if(d.part){S.shift.active.mode=d.part;editTotal=false;save();render();return;}
   if(d.step){const i=el('t_total');if(i)i.value=Math.max(1,(parseInt(i.value,10)||0)+ +d.step);return;}
   if(d.endBreak){endBreak(+d.endBreak);return;}
-  if(d.delEntry){arm(b,()=>{const o=curOrder();o.entries=o.entries.filter(x=>x.t!==+d.delEntry);save();render();});return;}
-  if(d.delBreak){arm(b,()=>{S.cur.breaks.splice(+d.delBreak,1);save();render();});return;}
+  if(d.delEntry){arm(b,()=>{const{p}=cur();p.entries=p.entries.filter(x=>x.t!==+d.delEntry);save();render();});return;}
+  if(d.delBreak){arm(b,()=>{S.shift.breaks.splice(+d.delBreak,1);save();render();});return;}
   if(d.delArch){arm(b,()=>{S.archive.splice(+d.delArch,1);save();render();});return;}
   if(d.act&&A[d.act]){if(d.confirm)arm(b,A[d.act]);else A[d.act]();}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='e_count'){e.preventDefault();A.addEntry();}});
-const TRACK=/^(s_|a_|c_|b_|t_|f_)/;
-document.addEventListener('input',e=>{const t=e.target;if(t.id&&TRACK.test(t.id)){draft[t.id]=t.value;saveDraft();}});
-document.addEventListener('change',e=>{if(e.target.id==='z_time'){const t=e.target.value;S.cur.target=t?parseHM(t,now(),'future'):null;save();render();}});
-const tick=()=>{const ae=document.activeElement;if(ae&&/^(INPUT|SELECT)$/.test(ae.tagName))return;if(!S.cur||view!=='main')return;render();};
+const TRACK=/^(s_|n_|c_|b_|t_|f_|r_)/;
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.id&&TRACK.test(t.id)){draft[t.id]=t.value;saveDraft();}
+  if(t.id==='h_note'){const{s}=cur();if(!s)return;s.note=t.value.slice(0,120);save();const url=handoverURL(s),q=el('qr'),a=el('h_sms');if(q)q.innerHTML=qrSvg(url);if(a)a.href='sms:?body='+encodeURIComponent('Übergabe '+s.name+': '+url);}});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset&&t.dataset.rerender){draft[t.id]=t.value;saveDraft();render();return;}
+  if(t.id==='z_time'){S.shift.target=t.value?parseHM(t.value,now(),'future'):null;save();render();}});
+const tick=()=>{const ae=document.activeElement;if(ae&&/^(INPUT|SELECT)$/.test(ae.tagName))return;if(!S.shift||view!=='main')return;render();};
 setInterval(tick,30000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(scanStop){scanStop();view='receive';}}else{if(view==='receive')render();tick();}});
+{const d=decodeHandover(location.hash);if(d){pending=d;view='import';}if(/[#&]u=/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}}
 render();
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.endsWith('claude.ai'))navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
 }
